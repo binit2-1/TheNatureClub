@@ -232,6 +232,25 @@
   margin-top: 0;
 }
 
+/*
+ * The hero photo scrolls a little slower than the page, for depth. Run by the browser off the main
+ * thread; where scroll timelines are missing, the photo simply scrolls along.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero-drift {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+@keyframes hero-drift {
+  to {
+    translate: 0 14svh;
+  }
+}
+
 /* The menu slides in from the right edge. It leaves further, taking the tree beside it along: site-menu.tsx. */
 .menu-panel {
   translate: 100% 0;
