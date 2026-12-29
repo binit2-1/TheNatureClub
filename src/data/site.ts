@@ -12,6 +12,8 @@ export type SiteSettings = {
   heroHeadline?: string
   heroImageUrl?: string
   heroImageAlt?: string
+  /** Tiny blurred preview (data URL) shown while the hero photo loads. */
+  heroImageLqip?: string
   aboutHeadline?: string
   aboutParagraph?: string
   aboutImageTopRightUrl?: string

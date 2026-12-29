@@ -42,9 +42,6 @@ export const DESTINATIONS_QUERY = groq`
     locationLabel,
     description,
     rating,
-    maxGuests,
-    bedsDescription,
-    pricePerNight,
     "imageUrl": coverImage.asset->url,
     "imageAlt": coverImage.alt
   }
@@ -87,6 +84,7 @@ export const SITE_SETTINGS_QUERY = groq`
     heroHeadline,
     "heroImageUrl": heroImage.asset->url,
     "heroImageAlt": heroImage.alt,
+    "heroImageLqip": heroImage.asset->metadata.lqip,
     aboutHeadline,
     aboutParagraph,
     "aboutImageTopRightUrl": aboutImageTopRight.asset->url,

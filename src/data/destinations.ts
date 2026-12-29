@@ -10,9 +10,6 @@ export type Destination = {
   imageUrl?: string
   imageAlt?: string
   rating?: number
-  maxGuests?: number
-  bedsDescription?: string
-  pricePerNight?: number
 }
 
 type RawDestination = {
@@ -24,9 +21,6 @@ type RawDestination = {
   imageUrl?: string
   imageAlt?: string
   rating?: number | null
-  maxGuests?: number | null
-  bedsDescription?: string | null
-  pricePerNight?: number | null
 }
 
 export async function getDestinations(): Promise<Destination[]> {
@@ -41,9 +35,6 @@ export async function getDestinations(): Promise<Destination[]> {
       imageUrl: d.imageUrl,
       imageAlt: d.imageAlt,
       rating: d.rating ?? undefined,
-      maxGuests: d.maxGuests ?? undefined,
-      bedsDescription: d.bedsDescription ?? undefined,
-      pricePerNight: d.pricePerNight ?? undefined,
     }))
   } catch (err) {
     console.error("Failed to fetch destinations from Sanity:", err)

@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import Link from "next/link"
 import { X } from "lucide-react"
 import { LogoMark } from "@/components/brand/logo"
-import { useContactDialog } from "@/components/contact/contact-dialog"
 import { iconFor } from "@/components/site/social-icons"
 import type { SocialLink } from "@/data/site"
 import { cn } from "@/lib/utils"
@@ -34,7 +33,6 @@ export function MobileMenu({
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState(false)
-  const openContact = useContactDialog()
 
   const closing = useRef<Animation | null>(null)
 
@@ -83,7 +81,7 @@ export function MobileMenu({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="group flex items-center gap-2.5 px-[clamp(1rem,4vw,1.5rem)] text-[0.7rem] font-bold tracking-[0.25em] text-navy/75 uppercase transition-colors duration-200 hover:text-ink md:hidden"
+        className="group flex items-center gap-2.5 px-[clamp(1rem,4vw,1.5rem)] text-[0.7rem] font-bold tracking-[0.25em] text-navy/75 uppercase transition-colors duration-200 group-data-hidden/header:delay-300 group-data-over-hero/header:text-white/85 hover:text-ink group-data-over-hero/header:hover:text-white md:hidden"
       >
         Menu
         {/* Two rules; the short one stretches to meet the long one on hover. */}
@@ -158,23 +156,8 @@ export function MobileMenu({
               })}
             </ul>
 
-            <div aria-hidden="true" className="menu-item my-10 h-px w-8 bg-white/20" style={item(links.length)} />
-
-            <div className="menu-item" style={item(links.length + 1)}>
-              <button
-                type="button"
-                onClick={() => {
-                  close()
-                  openContact()
-                }}
-                className="py-1 text-xs tracking-[0.25em] text-mist/60 uppercase transition-colors duration-200 hover:text-white"
-              >
-                Contact
-              </button>
-            </div>
-
             {socialLinks.length > 0 && (
-              <ul className="menu-item mt-10 flex justify-center gap-6" style={item(links.length + 2)}>
+              <ul className="menu-item mt-10 flex justify-center gap-6" style={item(links.length)}>
                 {socialLinks.map((social) => {
                   const Icon = iconFor(social.platform)
                   return (
@@ -197,7 +180,7 @@ export function MobileMenu({
 
           <p
             className="menu-item px-gutter pb-8 text-center text-[0.65rem] leading-loose tracking-[0.2em] text-mist/35 uppercase"
-            style={item(links.length + 3)}
+            style={item(links.length + 1)}
           >
             Landscape &amp; travel photography tours
           </p>

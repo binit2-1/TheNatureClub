@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Merriweather, Nunito_Sans } from "next/font/google";
+import { Cinzel, Geist, Merriweather } from "next/font/google";
 import { preconnect } from "react-dom";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/header";
@@ -23,9 +23,9 @@ const merriweather = Merriweather({
   display: "swap",
 });
 
-const nunitoSans = Nunito_Sans({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-nunito-sans",
+  variable: "--font-geist-sans",
   display: "swap",
 });
 
@@ -77,7 +77,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className={`${cinzel.variable} ${merriweather.variable} ${nunitoSans.variable} h-full`}
+      className={`${cinzel.variable} ${merriweather.variable} ${geistSans.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">
         <JsonLd data={[organizationJsonLd(settings, contact), websiteJsonLd(settings)]} />
@@ -85,7 +85,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <ContactProvider>
           <SiteHeader socialLinks={contact.socialLinks} />
           <div className="flex-1 pt-(--header-h)">{children}</div>
-          <SiteFooter contact={contact} />
+          <SiteFooter />
         </ContactProvider>
       </body>
     </html>

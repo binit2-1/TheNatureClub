@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/destinations"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/blogs"), lastModified: latestStory, changeFrequency: "weekly", priority: 0.8 },
     { url: absoluteUrl("/gallery"), changeFrequency: "weekly", priority: 0.6 },
+    { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.5 },
     ...articles.map((a) => ({
       url: absoluteUrl(`/blogs/${a.slug || a.id}`),
       lastModified: a.updatedAt,

@@ -22,7 +22,7 @@
   --color-foreground: var(--color-ink);
   --color-muted-foreground: var(--color-stone);
 
-  --font-sans: var(--font-nunito-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-merriweather), ui-serif, Georgia, serif;
   --font-display: var(--font-cinzel), ui-serif, Georgia, serif;
 
@@ -161,6 +161,16 @@
 /* Scroll-linked touches; browsers without scroll timelines simply go without. */
 .reading-progress {
   display: none;
+  transition: translate 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* The line follows the navbar when it slides out of view. */
+:root:has(header[data-hidden]):not(:has(header[data-hidden] :focus-visible)) .reading-progress {
+  translate: 0 calc(-1 * var(--header-h));
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading-progress {
+    transition: none;
+  }
 }
 @supports (animation-timeline: scroll()) {
   /* The bar lifts off the page once you start scrolling. */
@@ -173,7 +183,7 @@
   .header-logo-reveal {
     animation: header-logo linear both;
     animation-timeline: scroll(root);
-    animation-range: calc(min(56.25vw, 48rem) - 8rem) calc(min(56.25vw, 48rem) - 4rem);
+    animation-range: calc(100svh - var(--header-h) - 8rem) calc(100svh - var(--header-h) - 4rem);
   }
   .reading-progress {
     display: block;

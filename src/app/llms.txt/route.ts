@@ -25,22 +25,14 @@ export async function GET() {
     "",
     "## Pages",
     `- [Home](${absoluteUrl("/")}): seasonal photo exhibits and guest testimonials`,
-    `- [Destinations](${absoluteUrl("/destinations")}): destinations we guide, with stay details and prices`,
+    `- [Destinations](${absoluteUrl("/destinations")}): destinations we guide`,
     `- [Stories](${absoluteUrl("/blogs")}): field notes from our tours`,
     `- [Gallery](${absoluteUrl("/gallery")}): photographs and short films`,
+    `- [Contact](${absoluteUrl("/contact")}): email, social links and location`,
     `- [Stories feed](${absoluteUrl("/feed.xml")}): RSS feed of new stories`,
     "",
     "## Destinations",
-    ...destinations.map((d) =>
-      [
-        `- ${d.name}`,
-        d.location && ` (${d.location})`,
-        d.pricePerNight != null && `: from $${d.pricePerNight}/night`,
-        d.maxGuests && `, max ${d.maxGuests} guests`,
-      ]
-        .filter(Boolean)
-        .join("")
-    ),
+    ...destinations.map((d) => `- ${d.name}${d.location ? ` (${d.location})` : ""}`),
     "",
     "## Exhibits",
     ...exhibits.map((e) => `- ${e.title}: ${e.photos.map((p) => p.title).join(", ")}`),

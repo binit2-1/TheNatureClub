@@ -11,7 +11,7 @@ import { ORGANIZATION_ID, absoluteUrl, pageOpenGraph, pageAlternates } from "@/l
 export const revalidate = 3600;
 
 const DESCRIPTION =
-  "Photography and wildlife destinations we guide across India — with stay details, guest capacity and nightly prices for each.";
+  "Photography and wildlife destinations we guide across India, from tiger reserves and rainforests to the high Himalayas.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
@@ -29,16 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const priceFormat = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0,
-});
-
 function DestinationCard({ item }: { item: Destination }) {
   const headingId = `destination-${item.slug ?? item.id}`
   return (
-    <article aria-labelledby={headingId} className="group flex h-full flex-col">
+    <article aria-labelledby={headingId} className="group">
       <div className="relative aspect-3/2 overflow-hidden bg-line">
         {item.imageUrl && (
           <Image
@@ -62,29 +56,6 @@ function DestinationCard({ item }: { item: Destination }) {
       {item.description && (
         <p className="mt-3 line-clamp-3 text-[0.95rem] leading-relaxed text-ink/75">{item.description}</p>
       )}
-      {/* Pinned to the card's foot so stay details line up across a row. */}
-      {(item.maxGuests || item.bedsDescription || item.pricePerNight != null) && (
-        <div className="mt-auto pt-5">
-          <dl className="border-t border-line pt-4 text-sm text-slate sm:text-base">
-            {(item.maxGuests || item.bedsDescription) && (
-              <div>
-                <dt className="sr-only">Stay</dt>
-                <dd>
-                  {[item.maxGuests && `Max ${item.maxGuests} Guests`, item.bedsDescription]
-                    .filter(Boolean)
-                    .join(" / ")}
-                </dd>
-              </div>
-            )}
-            {item.pricePerNight != null && (
-              <div className="mt-1 font-bold">
-                <dt className="sr-only">Price</dt>
-                <dd>from {priceFormat.format(item.pricePerNight)}/night</dd>
-              </div>
-            )}
-          </dl>
-        </div>
-      )}
     </article>
   );
 }
@@ -106,7 +77,7 @@ export default async function DestinationsPage() {
         itemListElement: destinations.map((d, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          // A guided trip to the destination: TouristTrip can carry the offer, a Place can't.
+          // A guided trip to the destination, rather than just the place.
           item: {
             "@type": "TouristTrip",
             name: d.name,
@@ -118,15 +89,6 @@ export default async function DestinationsPage() {
               name: d.name,
               ...(d.location && { address: d.location }),
             },
-            ...(d.pricePerNight != null && {
-              offers: {
-                "@type": "Offer",
-                price: d.pricePerNight,
-                priceCurrency: "USD",
-                description: "Starting price per night",
-                offeredBy: { "@id": ORGANIZATION_ID },
-              },
-            }),
           },
         })),
       },
@@ -134,7 +96,7 @@ export default async function DestinationsPage() {
   ];
 
   return (
-    <main className="bg-white px-gutter py-section">
+    <main className="-mt-(--header-h) bg-white px-gutter pt-[calc(var(--spacing-section)+var(--header-h))] pb-section">
       <JsonLd data={jsonLd} />
       <PageBreadcrumb
         className="mx-auto mb-8 max-w-400"

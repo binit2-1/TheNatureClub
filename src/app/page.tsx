@@ -54,6 +54,7 @@ export default async function HomePage() {
         headline={settings?.heroHeadline || "Landscape & Travel Photography Tours"}
         imageUrl={settings?.heroImageUrl}
         imageAlt={settings?.heroImageAlt}
+        imageLqip={settings?.heroImageLqip}
       />
       <Intro
         heading={settings?.aboutHeadline || "Hi, What are we into?"}
