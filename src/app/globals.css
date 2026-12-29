@@ -72,6 +72,10 @@
 }
 
 @layer base {
+  /* Tailwind leaves buttons with the arrow cursor; busy ones set their own. */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
   * {
     @apply border-line;
   }
