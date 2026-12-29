@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react"
 import { STEP, clamp, drawBark, easeInOut, easeOut, loadBark, maturity, noise, trace, type Bark } from "@/lib/bark"
+import { brush, followCursor, springBack, springy } from "@/lib/sway"
 import { cn } from "@/lib/utils"
 
 /*
@@ -197,11 +198,21 @@ function prepare(size: number) {
     // A twig buds once the wood beside it can carry it.
     let start = 0
     while (start < GROW_MS && tipAt(start) - at * STEP < (twig.limb === "trunk" ? 330 : 90)) start += 10
+    const path = sample(twig.d)
+    // Where its furthest leaves are, for the cursor to brush against: a bit past the end of the wood.
+    const end = path[path.length - 1]
+    const lift = ((twig.lift ?? 0) * Math.PI) / 180
+    const far = twig.size * twigScale(size) * 1.4
+    const tip = {
+      x: points[at].x + (twig.side === "left" ? -far : far) * (end.x * Math.cos(lift) + end.y * Math.sin(lift)),
+      y: points[at].y + far * (end.y * Math.cos(lift) - end.x * Math.sin(lift)),
+    }
     return {
       ...twig,
       at,
       start,
-      points: sample(twig.d),
+      points: path,
+      spring: springy(points[at], tip),
       sprays: twig.sprays.map(([along, angle, length, width, sag], n) => ({
         along,
         angle: (angle * Math.PI) / 180,
@@ -211,7 +222,7 @@ function prepare(size: number) {
     }
   })
   const end = Math.max(GROW_MS, ...twigs.map((t) => t.start + TWIG_MS))
-  return { size, limbs, twigs, end, tipLeaf: needles(74, 15, 5, 5) }
+  return { size, limbs, twigs, springs: twigs.map((t) => t.spring), end, tipLeaf: needles(74, 15, 5, 5) }
 }
 
 type Parts = ReturnType<typeof prepare>
@@ -277,6 +288,7 @@ function drawTwig(ctx: CanvasRenderingContext2D, twig: Parts["twigs"][number], m
   ctx.save()
   // From the middle of the wood, which is drawn over it.
   ctx.translate(x, y)
+  ctx.rotate(twig.spring.angle)
   ctx.scale(twig.side === "left" ? -scale : scale, scale)
   if (twig.limb === "trunk") {
     const full = limb.from + (limb.to - limb.from) * (twig.at / limb.points.length)
@@ -308,7 +320,8 @@ function drawTwig(ctx: CanvasRenderingContext2D, twig: Parts["twigs"][number], m
     const at = points[Math.round(spray.along * (points.length - 1))]
     ctx.save()
     ctx.translate(at.x, at.y)
-    ctx.rotate(spray.angle + spray.curl * (1 - open))
+    // Leaves are looser than the wood, so they swing a little further.
+    ctx.rotate(spray.angle + spray.curl * (1 - open) + (twig.side === "left" ? -0.6 : 0.6) * twig.spring.angle)
     // A closed bud first, longer than it is wide, that fans out as it lengthens.
     ctx.scale(open, open * (0.2 + 0.8 * open))
     drawSpray(ctx, spray.paths)
@@ -320,7 +333,8 @@ function drawTwig(ctx: CanvasRenderingContext2D, twig: Parts["twigs"][number], m
 /**
  * A stem that really grows: a green shoot winds up from the ground, thickens into bark, forks, and
  * buds into twigs. Drawn on a canvas, because every part changes shape on every frame. It is mounted
- * only while the menu is open, so each opening grows it afresh; once grown it stops drawing.
+ * only while the menu is open, so each opening grows it afresh; once grown it draws again only when
+ * the cursor brushes a twig.
  * `stand` is where its foot is, as a share of the canvas width, and `room` the share it may fill.
  */
 export function MenuTree({
@@ -348,32 +362,61 @@ export function MenuTree({
     let elapsed = still ? Infinity : 0
     let frame = 0
     let started = 0
+    let last = 0
+    // The stem and its branch, kept as a picture once they are grown.
+    let wood: HTMLCanvasElement | undefined
 
     const draw = () => {
       const unit = canvas.height / VISIBLE
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       ctx.setTransform(unit, 0, 0, unit, canvas.width * stand, canvas.height)
-      const { trunk, branch } = parts.limbs
       const ms = Math.min(elapsed, parts.end)
       for (const twig of parts.twigs) drawTwig(ctx, twig, ms, parts)
-      drawLimb(ctx, branch, ms, bark, parts)
-      drawLimb(ctx, trunk, ms, bark, parts)
+      const drawLimbs = (on: CanvasRenderingContext2D) => {
+        drawLimb(on, parts.limbs.branch, ms, bark, parts)
+        drawLimb(on, parts.limbs.trunk, ms, bark, parts)
+      }
+      if (ms < parts.end) return drawLimbs(ctx)
+      if (!wood) {
+        wood = document.createElement("canvas")
+        wood.width = canvas.width
+        wood.height = canvas.height
+        const on = wood.getContext("2d")!
+        on.setTransform(ctx.getTransform())
+        drawLimbs(on)
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.drawImage(wood, 0, 0)
     }
     const tick = (now: number) => {
+      frame = 0
       started ||= now + delay
+      const growing = elapsed < parts.end
       elapsed = Math.max(0, now - started)
+      const moved = cursor?.take()
+      if (moved) brush(parts.springs, ...moved, 42)
+      const swaying = springBack(parts.springs, (now - last) / 1000)
+      last = now
+      if (!growing && !swaying) return
       draw()
-      if (elapsed < parts.end) frame = requestAnimationFrame(tick)
+      frame = requestAnimationFrame(tick)
     }
+    const wake = () => {
+      if (parts && !frame) frame = requestAnimationFrame(tick)
+    }
+    const cursor = still
+      ? undefined
+      : followCursor(canvas, (x, y, width) => ({ x: (x - width * stand) * VISIBLE, y: (y - 1) * VISIBLE }), wake)
     const resize = new ResizeObserver(() => {
       const ratio = Math.min(window.devicePixelRatio, 2)
       canvas.width = Math.round(canvas.clientWidth * ratio)
       canvas.height = Math.round(canvas.clientHeight * ratio)
       const units = (canvas.width * room * VISIBLE) / canvas.height
       parts = prepare(clamp(units / 440, 0.48, 1.1))
+      wood = undefined
       draw()
-      if (!still && !frame) frame = requestAnimationFrame(tick)
+      if (!still) wake()
     })
 
     loadBark().then(
@@ -389,6 +432,7 @@ export function MenuTree({
       gone = true
       cancelAnimationFrame(frame)
       resize.disconnect()
+      cursor?.stop()
     }
   }, [delay, stand, room])
 
