@@ -5,14 +5,12 @@ import { PageBreadcrumb } from "@/components/page-breadcrumb"
 import { PageHeading } from "@/components/page-heading"
 import { iconFor } from "@/components/site/social-icons"
 import { TwigFrame, twigButton, twigSolid } from "@/components/ui/twig-frame"
-import { getContact, getSiteSettings } from "@/data/site"
+import { countryName, getContact, getSiteSettings } from "@/data/site"
 import { ORGANIZATION_ID, absoluteUrl, pageAlternates, pageOpenGraph } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 const DESCRIPTION =
   "Get in touch with The Nature Club to book a photography tour, plan a custom trip or ask about prints and licensing."
-
-const REGION_NAMES = new Intl.DisplayNames(["en"], { type: "region" })
 
 export const revalidate = 3600
 
@@ -123,7 +121,7 @@ export default async function ContactPage() {
           <address className="mt-4 text-sm leading-7 not-italic text-ink/75 sm:text-base">
             {address.locality}, {address.region}
             <br />
-            {REGION_NAMES.of(address.country) ?? address.country}
+            {countryName(address.country)}
           </address>
         </section>
       </div>

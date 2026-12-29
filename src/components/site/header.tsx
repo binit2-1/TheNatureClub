@@ -4,8 +4,7 @@ import { useSyncExternalStore } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useNavLine } from "@/components/site/nav-line"
-import { SiteMenu } from "@/components/site/site-menu"
-import type { SocialLink } from "@/data/site"
+import { SiteMenu, type MenuContact } from "@/components/site/site-menu"
 import { cn } from "@/lib/utils"
 
 const NAV_LINKS = [
@@ -13,8 +12,9 @@ const NAV_LINKS = [
   { label: "Destinations", href: "/destinations" },
   { label: "Blogs", href: "/blogs" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Contact", href: "/contact" },
 ]
+// On larger screens the contact details are in the menu instead of the bar; phones have every link there.
+const MENU_LINKS = [...NAV_LINKS, { label: "Contact", href: "/contact" }]
 
 const LINK_CLASS = cn(
   "relative flex items-center px-[clamp(0.6rem,1.75vw,1.5625rem)] text-[clamp(1rem,0.8rem+0.45vw,1.2rem)] font-semibold tracking-[0.035em] whitespace-nowrap uppercase text-navy/75 transition-colors duration-200 hover:text-ink",
@@ -71,7 +71,7 @@ function useBarState() {
 // back on a cream background as soon as you scroll up.
 // From md up the links sit at the right, 50px apart on wide screens, with the menu button after them;
 // on smaller screens there is only the menu button.
-export function SiteHeader({ socialLinks }: { socialLinks: SocialLink[] }) {
+export function SiteHeader({ contact }: { contact: MenuContact }) {
   const pathname = usePathname()
   const onHome = pathname === "/"
   const state = useBarState()
@@ -132,9 +132,9 @@ export function SiteHeader({ socialLinks }: { socialLinks: SocialLink[] }) {
         </nav>
 
         <SiteMenu
-          links={NAV_LINKS}
+          links={MENU_LINKS}
           isActive={(href) => isActive(pathname, href)}
-          socialLinks={socialLinks}
+          contact={contact}
         />
       </div>
     </header>

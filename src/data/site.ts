@@ -73,6 +73,13 @@ export function getContact(settings: SiteSettings | null): Contact {
   }
 }
 
+const REGION_NAMES = new Intl.DisplayNames(["en"], { type: "region" })
+
+/** "IN" → "India" */
+export function countryName(code: string) {
+  return REGION_NAMES.of(code) ?? code
+}
+
 /** "08:00" → "8am", "17:30" → "5:30pm" */
 export function formatTime(value: string) {
   const [h, m] = value.split(":").map(Number)
