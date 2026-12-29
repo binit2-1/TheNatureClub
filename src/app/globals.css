@@ -151,7 +151,7 @@
   .draw-in :is(path, circle) {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    animation: draw 1400ms var(--ease-in-out-strong) forwards;
+    animation: draw var(--draw-duration, 1400ms) var(--ease-in-out-strong) forwards;
     animation-delay: var(--draw-delay, 0ms);
   }
   .draw-in :nth-child(2) {

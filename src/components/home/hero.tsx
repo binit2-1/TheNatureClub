@@ -40,7 +40,7 @@ export function Hero({
       />
       <div className="@container absolute top-(--header-h) right-0 bottom-0 left-0 mx-auto max-w-360">
         <div className="absolute top-[14%] left-[clamp(0.5rem,14cqw-4rem,12%)] flex items-center gap-[1.2cqw]">
-          <LogoMark draw className="size-[calc(9cqw+2rem)] max-h-56 max-w-56 shrink-0" />
+          <LogoMark draw className="[--draw-duration:2400ms] size-[calc(9cqw+2rem)] max-h-56 max-w-56 shrink-0" />
           <h1
             id="hero-heading"
             className="animate-enter text-[clamp(1rem,3cqw,4rem)] text-mist drop-shadow-sm [animation-delay:250ms]"
