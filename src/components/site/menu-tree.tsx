@@ -1,14 +1,8 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { STEP, clamp, drawBark, easeInOut, easeOut, loadBark, maturity, noise, trace, type Bark } from "@/lib/bark"
 import { cn } from "@/lib/utils"
-
-/** The bark picture, in its own pixels: a straight stem, whose wood is centred on BARK_MID. */
-const BARK_W = 440
-const BARK_H = 2616
-const BARK_MID = 212
-/** How wide the wood itself is in the picture, without the loose strips of bark. */
-const WOOD_W = 230
 
 /*
  * The tree is measured in units: the screen is always VISIBLE units tall, with the ground at 0 and
@@ -17,27 +11,6 @@ const WOOD_W = 230
 const VISIBLE = 1130
 const GROW_MS = 2900
 const TWIG_MS = 1500
-/** Length of the pieces a stem is drawn in. */
-const STEP = 3
-/** How much of a neighbouring piece each one repeats, so bends show no gaps. */
-const OVERLAP = 0.4
-
-const clamp = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n))
-const easeInOut = (n: number) => 0.5 - Math.cos(Math.PI * clamp(n)) / 2
-const easeOut = (n: number) => 1 - Math.pow(1 - clamp(n), 2.4)
-
-/** 0 at the growing tip, 1 for full-grown wood, by how far below the tip it is. */
-const maturity = (below: number) => clamp((1 - Math.exp(-below / 430)) / 0.96)
-
-/** Small repeatable randomness, so needles are uneven but the same every time. */
-function noise(seed: number) {
-  let s = seed * 9301 + 49297
-  return () => {
-    s = (s * 9301 + 49297) % 233280
-    return s / 233280 - 0.5
-  }
-}
-
 /** A feathery new shoot along the x axis: a midrib with rows of thin needles, as [upper, lower, rib]. */
 function needles(length: number, width: number, seed: number, sag: number) {
   const rand = noise(seed)
@@ -201,43 +174,6 @@ const TIP_LEAVES = [
   { angle: 0.1, size: 0.78, below: 5 },
 ]
 
-type Point = { x: number; y: number; turn: number }
-
-/**
- * A smooth curve through a limb's points, sampled every STEP. `spread` is the sideways scale.
- * Worked out by hand: asking the browser to measure an SVG path this long froze the menu as it opened.
- */
-function trace(through: Limb["through"], spread: number): Point[] {
-  const p = through.map(([x, height]) => [x * spread, -height])
-  // Many points along a Catmull-Rom curve, then the ones that lie STEP apart.
-  const fine = [p[0]]
-  for (let i = 1; i < p.length; i++) {
-    const [a, b, c, e] = [p[Math.max(0, i - 2)], p[i - 1], p[i], p[Math.min(p.length - 1, i + 1)]]
-    for (let n = 1; n <= 60; n++) {
-      const t = n / 60
-      fine.push(
-        [0, 1].map(
-          (k) =>
-            b[k] +
-            0.5 * t * (c[k] - a[k] + t * (2 * a[k] - 5 * b[k] + 4 * c[k] - e[k] + t * (3 * (b[k] - c[k]) + e[k] - a[k])))
-        )
-      )
-    }
-  }
-  const even = [fine[0]]
-  let walked = 0
-  for (let i = 1; i < fine.length; i++) {
-    walked += Math.hypot(fine[i][0] - fine[i - 1][0], fine[i][1] - fine[i - 1][1])
-    if (walked >= even.length * STEP) even.push(fine[i])
-  }
-  return even.map(([x, y], i) => {
-    const a = even[Math.max(0, i - 2)]
-    const b = even[Math.min(even.length - 1, i + 2)]
-    // How far it turns away from straight up.
-    return { x, y, turn: Math.atan2(b[0] - a[0], a[1] - b[1]) }
-  })
-}
-
 /** Points along a twig, which is short enough to measure. */
 function sample(d: string) {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path")
@@ -251,7 +187,7 @@ function sample(d: string) {
 function prepare(size: number) {
   const limb = (spec: Limb) => ({
     ...spec,
-    points: trace(spec.through, size),
+    points: trace(spec.through.map(([x, height]) => [x * size, -height])),
     tipAt: (ms: number) => spec.travel * easeInOut((ms - spec.start) / spec.grow),
   })
   const limbs = { trunk: limb(TRUNK), branch: limb(BRANCH) }
@@ -279,51 +215,6 @@ function prepare(size: number) {
 }
 
 type Parts = ReturnType<typeof prepare>
-/**
- * The bark, facing the light on the left, and the same tinted green for new growth. Each holds the
- * picture twice, the upper one upside down, so that it runs on without a seam.
- */
-type Bark = { brown: HTMLCanvasElement; green: HTMLCanvasElement }
-
-function prepareBark(image: HTMLImageElement): Bark {
-  const copy = (tint?: string) => {
-    const canvas = document.createElement("canvas")
-    canvas.width = BARK_W
-    canvas.height = BARK_H * 2
-    const ctx = canvas.getContext("2d")!
-    ctx.translate(BARK_W, BARK_H)
-    for (const y of [1, -1]) {
-      ctx.save()
-      ctx.scale(-1, y)
-      ctx.drawImage(image, 0, 0)
-      ctx.restore()
-    }
-    ctx.setTransform(1, 0, 0, 1, 0, 0)
-    if (tint) {
-      ctx.globalCompositeOperation = "source-atop"
-      ctx.fillStyle = tint
-      ctx.fillRect(0, 0, BARK_W, BARK_H * 2)
-    }
-    return canvas
-  }
-  return { brown: copy(), green: copy("rgb(156 188 66 / 0.88)") }
-}
-
-let loading: Promise<Bark> | undefined
-
-/** Fetches and prepares the bark, once. Call it early and the menu opens with it ready. */
-export function loadBark() {
-  loading ??= (async () => {
-    const image = new Image()
-    image.src = "/menu-bark.webp"
-    await image.decode()
-    return prepareBark(image)
-  })()
-  // Try again next time if it failed.
-  loading.catch(() => (loading = undefined))
-  return loading
-}
-
 /** Where a limb is at a point along it: a young shoot wanders, and settles as it thickens. */
 function settle(limb: Parts["limbs"]["trunk"], i: number, grown: number, size: number) {
   const point = limb.points[i]
@@ -345,31 +236,10 @@ function drawLimb(ctx: CanvasRenderingContext2D, limb: Parts["limbs"]["trunk"], 
     const grown = maturity(below)
     const { x, y, turn } = settle(limb, i, grown, size)
     const full = limb.from + (limb.to - limb.from) * (i / last)
-    const scale = (full * grown * size) / WOOD_W
-    // Bark is stretched along the limb no more than across it.
-    const reach = STEP / Math.max(0.24, (full * size) / WOOD_W)
-    const from = (i * reach) % (2 * BARK_H)
     ctx.save()
     ctx.translate(x, y)
     ctx.rotate(turn)
-    const piece = (picture: HTMLCanvasElement) =>
-      ctx.drawImage(
-        picture,
-        0,
-        2 * BARK_H - from - reach * (1 + OVERLAP),
-        BARK_W,
-        reach * (1 + 2 * OVERLAP),
-        -(BARK_W - BARK_MID) * scale,
-        -STEP * (1 + OVERLAP),
-        BARK_W * scale,
-        STEP * (1 + 2 * OVERLAP)
-      )
-    piece(bark.brown)
-    const young = clamp(1 - below / 520)
-    if (young > 0) {
-      ctx.globalAlpha = Math.pow(young, 0.8)
-      piece(bark.green)
-    }
+    drawBark(ctx, bark, i, full * grown * size, full * size, clamp(1 - below / 520))
     ctx.restore()
   }
 

@@ -1,5 +1,6 @@
 import Image from "next/image"
 import type { Exhibit, ExhibitPhoto } from "@/data/exhibits"
+import { SeasonTree } from "@/components/home/season-tree"
 import { Reveal } from "@/components/reveal"
 import { cn } from "@/lib/utils"
 
@@ -27,10 +28,17 @@ function toRows(photos: ExhibitPhoto[]) {
 // Same proportions as the live site: portrait in threes, landscape in twos, panoramic alone.
 // Sizes are in container units so the layout stops growing past 1440px, as on the original.
 const ROW_LAYOUT: Record<number, { grid: string; aspect: string; sizes: string }> = {
-  1: { grid: "grid-cols-1", aspect: "aspect-[2/1]", sizes: "(min-width: 1440px) 1340px, 94vw" },
-  2: { grid: "grid-cols-2", aspect: "aspect-[5/4]", sizes: "(min-width: 1440px) 650px, 47vw" },
-  3: { grid: "grid-cols-3", aspect: "aspect-[4/5]", sizes: "(min-width: 1440px) 420px, 31vw" },
+  1: { grid: "grid-cols-1", aspect: "aspect-[2/1]", sizes: "(min-width: 1440px) 1210px, (min-width: 768px) 84vw, 94vw" },
+  2: { grid: "grid-cols-2", aspect: "aspect-[5/4]", sizes: "(min-width: 1440px) 582px, (min-width: 768px) 41vw, 47vw" },
+  3: { grid: "grid-cols-3", aspect: "aspect-[4/5]", sizes: "(min-width: 1440px) 373px, (min-width: 768px) 26vw, 31vw" },
 }
+
+// A soft patch of the background colour, so words stay readable where the tree passes behind them.
+const CLEARING =
+  "relative z-0 before:absolute before:inset-0 before:-z-10 before:bg-(--tint,var(--color-cream)) before:opacity-80 before:shadow-[0_0_0.6em_0.45em_var(--tint,var(--color-cream))]"
+// The same for headings, which cross the thickest branch: an oval mist that fades out all around.
+const MIST =
+  "relative z-0 before:absolute before:-inset-x-[22%] before:-inset-y-[75%] before:-z-10 before:bg-[radial-gradient(closest-side,var(--tint,var(--color-cream))_35%,transparent)] before:opacity-90"
 
 function Photo({
   photo,
@@ -54,7 +62,7 @@ function Photo({
           className="object-cover transition-transform duration-700 ease-out-strong motion-safe:group-hover:scale-[1.03]"
         />
       </div>
-      <figcaption className="mt-[0.9cqw] leading-tight">
+      <figcaption className={cn("mt-[0.9cqw] w-fit leading-tight", CLEARING)}>
         <h3 className="text-[clamp(0.62rem,1.5cqw,1.5rem)] font-bold">“{photo.title}”</h3>
         {photo.caption && (
           <p className="mt-0.5 text-[clamp(0.55rem,1.25cqw,1.25rem)] text-ink/85">
@@ -67,21 +75,22 @@ function Photo({
 }
 
 export function Exhibits({ items }: { items: Exhibit[] }) {
-  return items.map((exhibit, i) => {
+  const sections = items.map((exhibit) => {
     const headingId = `${exhibit.slug}-heading`
     return (
       <section
         key={exhibit.id}
         id={exhibit.slug}
         aria-labelledby={headingId}
-        className={i % 2 === 0 ? "bg-white" : "bg-cream"}
+        data-season={exhibit.season ?? ""}
+        className="relative"
       >
         <div className="@container mx-auto max-w-360">
-          <div className="px-[clamp(0.75rem,3.6cqw,6rem)] py-[clamp(1.5rem,5cqw,5.5rem)]">
+          <div className="px-[clamp(0.75rem,3.6cqw,6rem)] py-[clamp(1.75rem,8cqw,7.5rem)] md:px-[8cqw]">
             <Reveal
               as="h2"
               id={headingId}
-              className="text-center font-display text-[clamp(1.05rem,3.4cqw,3.25rem)]"
+              className={cn("mx-auto w-fit text-center font-display text-[clamp(1.05rem,3.4cqw,3.25rem)]", MIST)}
             >
               {exhibit.title}
             </Reveal>
@@ -110,4 +119,5 @@ export function Exhibits({ items }: { items: Exhibit[] }) {
       </section>
     )
   })
+  return <SeasonTree seasons={items.map((exhibit) => exhibit.season ?? "")}>{sections}</SeasonTree>
 }

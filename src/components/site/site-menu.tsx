@@ -3,10 +3,11 @@
 import { useCallback, useRef, useState, type CSSProperties } from "react"
 import Link from "next/link"
 import { ContactButton } from "@/components/contact/contact-dialog"
-import { MenuTree, loadBark } from "@/components/site/menu-tree"
+import { MenuTree } from "@/components/site/menu-tree"
 import { iconFor } from "@/components/site/social-icons"
 import { TwigFrame, twigButton } from "@/components/ui/twig-frame"
 import type { SocialLink } from "@/data/site"
+import { loadBark } from "@/lib/bark"
 import { cn } from "@/lib/utils"
 
 type NavLink = { label: string; href: string }
