@@ -18,7 +18,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
         What Our Guests Say
       </Reveal>
       <div className="mt-[clamp(2rem,4vw,3.5rem)]">
-        <Marquee label="reviews" items={items.map((t) => ({ id: t.id, content: <Review {...t} /> }))} />
+        <Marquee items={items.map((t) => ({ id: t.id, content: <Review {...t} /> }))} />
       </div>
     </section>
   )

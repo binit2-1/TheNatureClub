@@ -17,7 +17,7 @@
     transform: translateX(-50%);
   }
 }
-.track[data-paused] {
+.viewport:active .track {
   animation-play-state: paused;
 }
 @media (hover: hover) {
@@ -34,8 +34,7 @@
   .track {
     animation: none;
   }
-  .copy,
-  .control {
+  .copy {
     display: none;
   }
 }
