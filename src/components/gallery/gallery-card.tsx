@@ -4,6 +4,8 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { GalleryItemInstance } from "@/types/gallery";
 import { Play, Pause, Volume2, VolumeX, Maximize2 } from "lucide-react";
+import { TwigFrame, twigButton } from "@/components/ui/twig-frame";
+import { cn } from "@/lib/utils";
 
 interface GalleryCardProps {
   item: GalleryItemInstance;
@@ -114,21 +116,29 @@ export function GalleryCard({ item, onOpenLightbox }: GalleryCardProps) {
           />
 
           {/* Quick Video Controls on Card: revealed on hover with a mouse, always shown on touch (no hover there). */}
-          <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 transition-opacity duration-200 pointer-fine:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
+          <div className="absolute top-3 right-3 z-10 flex items-center gap-3 transition-opacity duration-200 pointer-fine:opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
             <button
               type="button"
               onClick={togglePlay}
               aria-label={isPlaying ? "Pause video" : "Play video"}
-              className="flex size-7 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white/90 backdrop-blur-md transition-[scale] duration-150 ease-out hover:scale-110 active:scale-95"
+              className={cn(
+                twigButton,
+                "flex size-7 items-center justify-center text-[0.7rem] text-white/90 transition-[scale] duration-150 ease-out [--leaf:#8be06f] [--twig-fill:rgb(0_0_0/0.7)] [--twig:var(--color-bark-light)] active:scale-95"
+              )}
             >
+              <TwigFrame round arrangement={0} />
               {isPlaying ? <Pause className="size-3.5" /> : <Play className="size-3.5 fill-current ml-0.5" />}
             </button>
             <button
               type="button"
               onClick={toggleMute}
               aria-label={isMuted ? "Unmute audio" : "Mute audio"}
-              className="flex size-7 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white/90 backdrop-blur-md transition-[scale] duration-150 ease-out hover:scale-110 active:scale-95"
+              className={cn(
+                twigButton,
+                "flex size-7 items-center justify-center text-[0.7rem] text-white/90 transition-[scale] duration-150 ease-out [--leaf:#8be06f] [--twig-fill:rgb(0_0_0/0.7)] [--twig:var(--color-bark-light)] active:scale-95"
+              )}
             >
+              <TwigFrame round arrangement={1} />
               {isMuted ? <VolumeX className="size-3.5 text-white/70" /> : <Volume2 className="size-3.5 text-gold" />}
             </button>
           </div>
@@ -162,10 +172,21 @@ export function GalleryCard({ item, onOpenLightbox }: GalleryCardProps) {
           )}
         </div>
 
-        {/* Expand Icon in top right */}
-        <div className="absolute top-3 right-3 flex size-8 scale-90 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white/90 opacity-0 backdrop-blur-md transition-[opacity,scale] duration-200 ease-out-strong group-hover:scale-100 group-hover:opacity-100">
-          <Maximize2 className="size-4" aria-hidden="true" />
-        </div>
+        {/* Expand icon in the top right; on videos the play and sound buttons sit there instead. */}
+        {!isVideo && (
+          <div className="absolute top-4 right-4 scale-90 text-xs opacity-0 transition-[opacity,scale] duration-200 ease-out-strong group-hover:scale-100 group-hover:opacity-100">
+            <div
+              data-grow-with-group
+              className={cn(
+                twigButton,
+                "flex size-8 items-center justify-center text-white/90 [--leaf:#8be06f] [--twig-fill:rgb(0_0_0/0.6)] [--twig:var(--color-bark-light)]"
+              )}
+            >
+              <TwigFrame round arrangement={2} />
+              <Maximize2 className="size-4" aria-hidden="true" />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

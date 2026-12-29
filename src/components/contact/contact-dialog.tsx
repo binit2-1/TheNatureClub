@@ -12,6 +12,7 @@ import {
 import { LoaderCircle } from "lucide-react"
 import { FormDialog } from "@/components/contact/form-dialog"
 import { Field, inputClass } from "@/components/contact/form-field"
+import { TwigFrame, twigButton, twigSolid } from "@/components/ui/twig-frame"
 import { cn } from "@/lib/utils"
 import { formValues, invalidFields, sendToInbox } from "@/lib/web3forms"
 
@@ -136,8 +137,9 @@ export function ContactProvider({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={close}
-              className="mt-8 inline-flex items-center rounded-full border border-ink px-6 py-2 text-sm transition-[color,background-color,scale] duration-150 ease-out hover:bg-ink hover:text-cream active:scale-[0.97]"
+              className={cn(twigButton, "mt-8 inline-flex items-center px-7 py-2.5 text-sm transition-[scale] duration-150 ease-out active:scale-[0.97]")}
             >
+              <TwigFrame arrangement={1} />
               Close
             </button>
           </div>
@@ -236,8 +238,13 @@ export function ContactProvider({ children }: { children: ReactNode }) {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex min-w-40 items-center justify-center gap-2 rounded-full bg-ink px-7 py-2.5 text-sm tracking-wide text-cream transition-[background-color,scale,opacity] duration-150 ease-out hover:bg-navy active:scale-[0.97] disabled:cursor-wait disabled:opacity-70"
+                className={cn(
+                  twigButton,
+                  twigSolid,
+                  "inline-flex min-w-40 items-center justify-center gap-2 px-7 py-2.5 text-sm transition-[scale,opacity] duration-150 ease-out active:scale-[0.97] disabled:cursor-wait disabled:opacity-70"
+                )}
               >
+                <TwigFrame arrangement={0} />
                 {status === "sending" && <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />}
                 {status === "sending" ? "Sending…" : "Send message"}
               </button>

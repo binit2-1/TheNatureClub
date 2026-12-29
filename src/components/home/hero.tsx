@@ -2,6 +2,8 @@ import { ArrowRight } from "lucide-react"
 import { LogoMark, Wordmark } from "@/components/brand/logo"
 import { ContactButton } from "@/components/contact/contact-dialog"
 import { HeroPhoto } from "@/components/home/hero-photo"
+import { TwigFrame, twigButton } from "@/components/ui/twig-frame"
+import { cn } from "@/lib/utils"
 
 /*
  * Mirrors thenatureclub.in: the composition never reflows, it scales.
@@ -57,8 +59,12 @@ export function Hero({
           <div className="mt-[1.6cqw] animate-enter [animation-delay:600ms]">
             <ContactButton
               topic="Booking a tour"
-              className="group inline-flex items-center gap-[0.5em] rounded-full border border-white/90 px-[clamp(0.75rem,1.4cqw,1.4rem)] py-[clamp(0.25rem,0.55cqw,0.6rem)] text-[clamp(0.65rem,0.5rem+0.4cqw,0.95rem)] transition-[color,background-color,scale] duration-150 ease-out hover:bg-white hover:text-ink active:scale-[0.97]"
+              className={cn(
+                twigButton,
+                "group inline-flex items-center gap-[0.5em] px-[clamp(0.9rem,1.7cqw,1.7rem)] py-[clamp(0.35rem,0.7cqw,0.7rem)] text-[clamp(0.65rem,0.5rem+0.4cqw,0.95rem)] transition-[scale] duration-150 ease-out [--leaf:#5fc04a] [--twig-fill:rgb(0_0_0/0.55)] active:scale-[0.97]"
+              )}
             >
+              <TwigFrame arrangement={0} />
               Book Now
               <ArrowRight
                 aria-hidden="true"

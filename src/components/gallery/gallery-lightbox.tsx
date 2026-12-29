@@ -4,6 +4,8 @@ import { useEffect, useCallback } from "react";
 import Image from "next/image";
 import { GalleryItemInstance } from "@/types/gallery";
 import { X, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { TwigFrame, twigButton } from "@/components/ui/twig-frame";
+import { cn } from "@/lib/utils";
 
 interface GalleryLightboxProps {
   item: GalleryItemInstance | null;
@@ -73,52 +75,72 @@ export function GalleryLightbox({ item, items, onClose, onSelect }: GalleryLight
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
           <a
             href={item.src}
             target="_blank"
             rel="noopener noreferrer"
             title="Open original in new tab"
             aria-label="Open original in new tab"
-            className="flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-[color,background-color,scale] duration-150 ease-out hover:bg-white/15 hover:text-white active:scale-[0.97]"
+            className={cn(
+              twigButton,
+              "flex size-9 items-center justify-center text-sm text-white/80 [--leaf:#8be06f] [--twig-fill:rgb(255_255_255/0.06)] [--twig:var(--color-bark-light)] hover:text-white transition-[scale] duration-150 ease-out active:scale-[0.97]"
+            )}
           >
+            <TwigFrame round arrangement={1} />
             <ExternalLink className="size-4" />
           </a>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close lightbox"
-            className="flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-[color,background-color,scale] duration-150 ease-out hover:bg-white/15 hover:text-white active:scale-[0.97]"
+            className={cn(
+              twigButton,
+              "flex size-9 items-center justify-center text-sm text-white/80 [--leaf:#8be06f] [--twig-fill:rgb(255_255_255/0.06)] [--twig:var(--color-bark-light)] hover:text-white transition-[scale] duration-150 ease-out active:scale-[0.97]"
+            )}
           >
+            <TwigFrame round arrangement={2} />
             <X className="size-5" />
           </button>
         </div>
       </div>
 
       {/* Navigation Arrows */}
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          handlePrev();
-        }}
-        aria-label="Previous item"
-        className="group absolute left-3 sm:left-6 z-20 flex size-11 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white/80 backdrop-blur-md transition-[color,background-color,scale] duration-150 ease-out hover:bg-white/20 hover:text-white active:scale-[0.97]"
-      >
-        <ChevronLeft className="size-6 transition-transform duration-200 ease-out-strong group-hover:-translate-x-0.5" />
-      </button>
+      <div className="absolute left-3 z-20 sm:left-6">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            handlePrev();
+          }}
+          aria-label="Previous item"
+          className={cn(
+            twigButton,
+            "group flex size-11 items-center justify-center text-white/80 [--leaf:#8be06f] [--twig-fill:rgb(0_0_0/0.6)] [--twig:var(--color-bark-light)] hover:text-white transition-[scale] duration-150 ease-out active:scale-[0.97]"
+          )}
+        >
+          <TwigFrame round arrangement={2} />
+          <ChevronLeft className="size-6 transition-transform duration-200 ease-out-strong group-hover:-translate-x-0.5" />
+        </button>
+      </div>
 
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          handleNext();
-        }}
-        aria-label="Next item"
-        className="group absolute right-3 sm:right-6 z-20 flex size-11 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white/80 backdrop-blur-md transition-[color,background-color,scale] duration-150 ease-out hover:bg-white/20 hover:text-white active:scale-[0.97]"
-      >
-        <ChevronRight className="size-6 transition-transform duration-200 ease-out-strong group-hover:translate-x-0.5" />
-      </button>
+      <div className="absolute right-3 z-20 sm:right-6">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            handleNext();
+          }}
+          aria-label="Next item"
+          className={cn(
+            twigButton,
+            "group flex size-11 items-center justify-center text-white/80 [--leaf:#8be06f] [--twig-fill:rgb(0_0_0/0.6)] [--twig:var(--color-bark-light)] hover:text-white transition-[scale] duration-150 ease-out active:scale-[0.97]"
+          )}
+        >
+          <TwigFrame round arrangement={0} />
+          <ChevronRight className="size-6 transition-transform duration-200 ease-out-strong group-hover:translate-x-0.5" />
+        </button>
+      </div>
 
       {/* Main Content Area */}
       <div

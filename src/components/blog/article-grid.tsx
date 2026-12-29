@@ -5,6 +5,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { format } from "date-fns"
 import type { Article } from "@/data/articles"
+import { TwigFrame, twigButton } from "@/components/ui/twig-frame"
+import { cn } from "@/lib/utils"
 
 const PAGE_SIZE = 6
 
@@ -65,8 +67,9 @@ export function ArticleGrid({ articles }: { articles: Article[] }) {
           <button
             type="button"
             onClick={() => setVisible((v) => v + PAGE_SIZE)}
-            className="rounded-full border border-ink px-6 py-2.5 text-sm transition-[color,background-color,scale] duration-150 ease-out hover:bg-ink hover:text-cream active:scale-[0.97]"
+            className={cn(twigButton, "px-8 py-3 transition-[scale] duration-150 ease-out active:scale-[0.97]")}
           >
+            <TwigFrame arrangement={1} />
             Load more stories
           </button>
         </div>

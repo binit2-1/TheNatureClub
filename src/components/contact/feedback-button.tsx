@@ -4,13 +4,14 @@ import { useRef, useState, type FormEvent } from "react"
 import { LoaderCircle } from "lucide-react"
 import { FormDialog } from "@/components/contact/form-dialog"
 import { Field, inputClass } from "@/components/contact/form-field"
+import { TwigFrame, twigButton, twigSolid } from "@/components/ui/twig-frame"
 import { cn } from "@/lib/utils"
 import { formValues, invalidFields, sendToInbox } from "@/lib/web3forms"
 
 type Status = "idle" | "sending" | "sent" | "error"
 
 /** A button that opens the feedback form in an overlay. */
-export function FeedbackButton({ className }: { className?: string }) {
+export function FeedbackButton() {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [status, setStatus] = useState<Status>("idle")
   const [errors, setErrors] = useState<Record<string, string | undefined>>({})
@@ -45,7 +46,13 @@ export function FeedbackButton({ className }: { className?: string }) {
 
   return (
     <>
-      <button type="button" aria-haspopup="dialog" onClick={open} className={className}>
+      <button type="button" aria-haspopup="dialog" onClick={open}
+        className={cn(
+          twigButton,
+          "px-8 py-3 text-ink transition-[scale] duration-150 ease-out [--leaf:#5fc04a] [--twig-fill:var(--color-cream)] active:scale-[0.97]"
+        )}
+      >
+        <TwigFrame arrangement={1} />
         Feedback
       </button>
 
@@ -113,8 +120,13 @@ export function FeedbackButton({ className }: { className?: string }) {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex min-w-40 items-center justify-center gap-2 rounded-full bg-ink px-7 py-2.5 text-sm tracking-wide text-cream transition-[background-color,scale,opacity] duration-150 ease-out hover:bg-navy active:scale-[0.97] disabled:cursor-wait disabled:opacity-70"
+                className={cn(
+                  twigButton,
+                  twigSolid,
+                  "inline-flex min-w-40 items-center justify-center gap-2 px-7 py-2.5 text-sm transition-[scale,opacity] duration-150 ease-out active:scale-[0.97] disabled:cursor-wait disabled:opacity-70"
+                )}
               >
+                <TwigFrame arrangement={2} />
                 {status === "sending" && <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />}
                 {status === "sending" ? "Sending…" : "Send feedback"}
               </button>

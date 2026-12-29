@@ -17,6 +17,9 @@
   --color-gold: #c69c6d;
   --color-navy: #304254;
   --color-leaf: #4f9a4a;
+  /* Twig buttons: borders and stems, with a lighter one for dark photos. */
+  --color-bark: #7d5a3a;
+  --color-bark-light: #d3a877;
 
   /* Aliases for shadcn/ui components */
   --color-foreground: var(--color-ink);

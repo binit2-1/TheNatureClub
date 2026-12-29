@@ -4,8 +4,10 @@ import { JsonLd } from "@/components/json-ld"
 import { PageBreadcrumb } from "@/components/page-breadcrumb"
 import { PageHeading } from "@/components/page-heading"
 import { iconFor } from "@/components/site/social-icons"
+import { TwigFrame, twigButton, twigSolid } from "@/components/ui/twig-frame"
 import { getContact, getSiteSettings } from "@/data/site"
 import { ORGANIZATION_ID, absoluteUrl, pageAlternates, pageOpenGraph } from "@/lib/seo"
+import { cn } from "@/lib/utils"
 
 const DESCRIPTION =
   "Get in touch with The Nature Club to book a photography tour, plan a custom trip or ask about prints and licensing."
@@ -69,7 +71,14 @@ export default async function ContactPage() {
           {email}
         </a>
         <div className="mt-8">
-          <ContactButton className="inline-flex items-center rounded-full bg-ink px-7 py-2.5 text-sm tracking-wide text-cream transition-[background-color,scale] duration-150 ease-out hover:bg-navy active:scale-[0.97]">
+          <ContactButton
+            className={cn(
+              twigButton,
+              twigSolid,
+              "inline-flex items-center px-8 py-3 transition-[scale] duration-150 ease-out active:scale-[0.97]"
+            )}
+          >
+            <TwigFrame arrangement={2} />
             Send a message
           </ContactButton>
         </div>
@@ -82,7 +91,7 @@ export default async function ContactPage() {
               Get Social
             </h2>
             <ul className="mt-4 flex flex-wrap justify-center gap-3">
-              {socialLinks.map((link) => {
+              {socialLinks.map((link, i) => {
                 const Icon = iconFor(link.platform)
                 return (
                   <li key={link.url}>
@@ -91,8 +100,13 @@ export default async function ContactPage() {
                       target="_blank"
                       rel="noopener noreferrer me"
                       aria-label={`The Nature Club on ${link.platform}`}
-                      className="flex size-10 items-center justify-center rounded-full bg-ink text-cream transition-[background-color,color,translate,scale] duration-200 ease-out-strong hover:-translate-y-0.5 hover:bg-gold hover:text-ink active:scale-[0.97]"
+                      className={cn(
+                        twigButton,
+                        twigSolid,
+                        "flex size-10 items-center justify-center transition-[scale] duration-150 ease-out active:scale-[0.97]"
+                      )}
                     >
+                      <TwigFrame round arrangement={i} />
                       <Icon className="size-4" aria-hidden="true" />
                     </a>
                   </li>
