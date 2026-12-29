@@ -67,7 +67,7 @@ export function GalleryLightbox({ item, items, onClose, onSelect }: GalleryLight
       >
         <div className="flex items-center gap-3">
           {item.title && (
-            <h2 className="text-sm font-medium text-white/90">
+            <h2 className="text-sm text-white/90">
               {item.title}
             </h2>
           )}

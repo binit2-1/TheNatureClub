@@ -153,7 +153,7 @@ export function MasonryGallery({ initialSanityItems = [] }: MasonryGalleryProps)
                 className="mt-12 flex h-24 w-full items-center justify-center text-white/40"
               >
                 {isLoadingMore && (
-                  <div className="flex items-center gap-2 text-xs font-medium tracking-wider uppercase text-white/50">
+                  <div className="flex items-center gap-2 text-xs tracking-wider uppercase text-white/50">
                     <span className="size-2 animate-ping rounded-full bg-gold" />
                     <span>Loading more moments…</span>
                   </div>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Plus_Jakarta_Sans, Merriweather } from "next/font/google";
+import { Cinzel, Merriweather, Urbanist } from "next/font/google";
 import { preconnect } from "react-dom";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/header";
@@ -23,9 +23,9 @@ const merriweather = Merriweather({
   display: "swap",
 });
 
-const jakartaSans = Plus_Jakarta_Sans({
+const urbanist = Urbanist({
   subsets: ["latin"],
-  variable: "--font-jakarta-sans",
+  variable: "--font-urbanist",
   display: "swap",
 });
 
@@ -78,7 +78,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className={`${cinzel.variable} ${merriweather.variable} ${jakartaSans.variable} h-full`}
+      className={`${cinzel.variable} ${merriweather.variable} ${urbanist.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">
         <JsonLd data={[organizationJsonLd(settings, contact), websiteJsonLd(settings)]} />

@@ -22,7 +22,7 @@
   --color-foreground: var(--color-ink);
   --color-muted-foreground: var(--color-stone);
 
-  --font-sans: var(--font-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-merriweather), ui-serif, Georgia, serif;
   --font-display: var(--font-cinzel), ui-serif, Georgia, serif;
 
@@ -84,7 +84,8 @@
     scroll-padding-top: var(--header-h);
   }
   body {
-    @apply bg-cream text-ink antialiased;
+    /* The sans is set in semi-bold throughout; the heading fonts keep their own weights (below). */
+    @apply bg-cream font-semibold text-ink antialiased;
   }
   /* Freeze the page behind an open modal (<dialog>s and the gallery lightbox); Lenis pauses too. */
   html:has(dialog[open], [role="dialog"][aria-modal="true"]) {
@@ -92,6 +93,14 @@
   }
   ::selection {
     @apply bg-gold/40;
+  }
+}
+
+/* In the components layer so weight utilities (font-bold, …) still win. */
+@layer components {
+  .font-serif,
+  .font-display {
+    font-weight: 400;
   }
 }
 

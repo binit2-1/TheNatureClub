@@ -89,7 +89,7 @@ export const defaultShadcnTypographyComponents: PortableTextComponents = {
   },
   marks: {
     strong: ({ children }) => (
-      <strong className="font-semibold text-ink">{children}</strong>
+      <strong className="font-extrabold text-ink">{children}</strong>
     ),
     em: ({ children }) => <em className="italic">{children}</em>,
     code: ({ children }) => (
@@ -104,7 +104,7 @@ export const defaultShadcnTypographyComponents: PortableTextComponents = {
           href={value?.href}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
-          className="font-medium text-navy underline decoration-gold/50 underline-offset-4 transition-[text-decoration-color] duration-200 hover:decoration-gold"
+          className="text-navy underline decoration-gold/50 underline-offset-4 transition-[text-decoration-color] duration-200 hover:decoration-gold"
         >
           {children}
         </a>
@@ -175,7 +175,7 @@ function renderSpan(
           <a
             key={mark}
             href={markDef.href}
-            className="font-medium text-navy underline decoration-gold underline-offset-4 hover:opacity-80"
+            className="text-navy underline decoration-gold underline-offset-4 hover:opacity-80"
           >
             {content}
           </a>
@@ -187,7 +187,7 @@ function renderSpan(
       if (DecoratorRenderer) {
         content = DecoratorRenderer({ children: content, markType: mark })
       } else if (mark === "strong") {
-        content = <strong key={mark} className="font-semibold text-ink">{content}</strong>
+        content = <strong key={mark} className="font-extrabold text-ink">{content}</strong>
       } else if (mark === "em") {
         content = <em key={mark} className="italic">{content}</em>
       } else if (mark === "code") {
