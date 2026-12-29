@@ -81,7 +81,7 @@ export function MobileMenu({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="group flex items-center gap-2.5 px-[clamp(1rem,4vw,1.5rem)] text-[0.7rem] font-bold tracking-[0.25em] text-navy/75 uppercase transition-colors duration-200 group-data-hidden/header:delay-300 group-data-over-hero/header:text-white/85 hover:text-ink group-data-over-hero/header:hover:text-white md:hidden"
+        className="group ml-auto flex items-center gap-2.5 px-[clamp(1rem,4vw,1.5rem)] text-[0.7rem] font-bold tracking-[0.25em] text-navy/75 uppercase transition-colors duration-200 group-data-hidden/header:delay-300 group-data-over-hero/header:text-white/85 hover:text-ink group-data-over-hero/header:hover:text-white md:hidden"
       >
         Menu
         {/* Two rules; the short one stretches to meet the long one on hover. */}
@@ -115,7 +115,7 @@ export function MobileMenu({
               aria-label="The Nature Club — home"
               className="flex items-center gap-2 pl-[clamp(0.5rem,2vw,1.5rem)]"
             >
-              <LogoMark className="size-[clamp(1.6rem,4vw,2.1rem)]" />
+              <LogoMark className="size-[clamp(1.6rem,4vw,2.1rem)] stroke-[2.6]" />
               <span className="font-serif text-sm font-bold tracking-tight text-white">The Nature Club.</span>
             </Link>
             <button

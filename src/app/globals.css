@@ -179,12 +179,6 @@
     animation-timeline: scroll(root);
     animation-range: 0 6rem;
   }
-  /* On the home page the bar's logo arrives as the hero's own lockup scrolls away. */
-  .header-logo-reveal {
-    animation: header-logo linear both;
-    animation-timeline: scroll(root);
-    animation-range: calc(100svh - var(--header-h) - 8rem) calc(100svh - var(--header-h) - 4rem);
-  }
   .reading-progress {
     display: block;
     transform-origin: 0 50%;
@@ -195,18 +189,6 @@
 @keyframes header-elevate {
   to {
     box-shadow: 0 6px 20px -12px rgb(35 31 32 / 0.25);
-  }
-}
-@keyframes header-logo {
-  from {
-    opacity: 0;
-    visibility: hidden;
-    translate: 0 -0.25rem;
-  }
-  to {
-    opacity: 1;
-    visibility: visible;
-    translate: 0 0;
   }
 }
 @keyframes grow-x {
