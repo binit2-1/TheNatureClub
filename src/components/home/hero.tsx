@@ -41,7 +41,7 @@ export function Hero({
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(0,0,0,0.6),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(0,0,0,0.55),transparent_55%)]"
       />
       <div className="@container absolute top-(--header-h) right-0 bottom-0 left-0 mx-auto max-w-360">
-        <div className="absolute top-[14%] left-[clamp(0.5rem,14cqw-4rem,12%)] flex items-center gap-[1.2cqw]">
+        <div className="absolute top-[14%] left-[max(0.5rem,4cqw-0.5rem)] flex items-center gap-[1.2cqw]">
           <LogoMark draw className="will-change-transform [--draw-duration:2400ms] size-[calc(9cqw+2rem)] max-h-56 max-w-56 shrink-0" />
           <h1
             id="hero-heading"
