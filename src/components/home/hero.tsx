@@ -1,7 +1,7 @@
-import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 import { LogoMark, Wordmark } from "@/components/brand/logo"
 import { ContactButton } from "@/components/contact/contact-dialog"
+import { HeroPhoto } from "@/components/home/hero-photo"
 
 /*
  * Mirrors thenatureclub.in: the composition never reflows, it scales.
@@ -27,20 +27,7 @@ export function Hero({
       className="relative isolate -mt-(--header-h) h-svh min-h-96 w-full overflow-hidden bg-ink text-white"
     >
       {/* The hero photo comes only from Site Settings; without one the dark backdrop shows. */}
-      {imageUrl && (
-        <Image
-          src={imageUrl}
-          alt={imageAlt ?? ""}
-          fill
-          preload
-          // Tall screens crop a landscape photo to its height, so it is drawn wider than the viewport.
-          sizes="max(100vw, 150vh)"
-          placeholder={imageLqip ? "blur" : "empty"}
-          blurDataURL={imageLqip}
-          // A slow settle on first paint; the photo is the page's opening moment.
-          className="-z-10 object-cover object-center motion-safe:animate-settle"
-        />
-      )}
+      {imageUrl && <HeroPhoto src={imageUrl} alt={imageAlt ?? ""} lqip={imageLqip} />}
       {/* Keeps the navbar links legible over any photo. */}
       <div
         aria-hidden="true"
