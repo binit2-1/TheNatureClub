@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/reveal"
-import { Stars } from "@/components/stars"
+import { Marquee } from "@/components/ui/marquee"
 import type { Testimonial } from "@/data/site"
 
 export function Testimonials({ items }: { items: Testimonial[] }) {
@@ -8,31 +8,35 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="bg-slate px-[clamp(1rem,4vw,6rem)] py-[clamp(2.5rem,7vw,6rem)] text-mist"
+      className="overflow-hidden bg-slate py-[clamp(2.5rem,7vw,6rem)] text-mist"
     >
       <Reveal
         as="h2"
         id="testimonials-heading"
-        className="text-center font-serif text-[clamp(1.5rem,1rem+2.4vw,3.1rem)]"
+        className="px-gutter text-center font-serif text-[clamp(1.5rem,1rem+2.4vw,3.1rem)]"
       >
         What Our Guests Say
       </Reveal>
-      <ul className="mx-auto mt-[clamp(2rem,5vw,4rem)] grid max-w-400 grid-cols-1 gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-[clamp(2.5rem,5vw,3.5rem)] min-[560px]:grid-cols-2 xl:grid-cols-4">
-        {items.map((t, i) => (
-          <Reveal as="li" key={t.id} delay={(i % 4) * 80}>
-            <figure className="border-t border-white/10 pt-6">
-              <Stars rating={t.rating} />
-              <blockquote className="mt-4 text-[clamp(0.95rem,0.85rem+0.35vw,1.15rem)] leading-relaxed text-mist/90">
-                <p>“{t.quote}”</p>
-              </blockquote>
-              <figcaption className="mt-5 text-sm">
-                <cite className="font-bold not-italic">{t.name}</cite>
-                {t.place && <span className="text-mist/60"> – {t.place}</span>}
-              </figcaption>
-            </figure>
-          </Reveal>
-        ))}
-      </ul>
+      <div className="mt-[clamp(2rem,4vw,3.5rem)]">
+        <Marquee label="reviews" items={items.map((t) => ({ id: t.id, content: <Review {...t} /> }))} />
+      </div>
     </section>
+  )
+}
+
+function Review({ quote, name, place }: Testimonial) {
+  return (
+    <figure className="flex w-[min(82vw,27rem)] flex-col rounded-sm bg-cream p-[clamp(1.25rem,2vw,1.75rem)] text-ink">
+      <svg viewBox="0 0 32 24" aria-hidden="true" className="h-6 w-8 shrink-0 fill-gold">
+        <path d="M0 24V13.6C0 6 4.4 1.4 12.6 0l1 3.4C9.4 4.8 7.2 7.2 7 11h6.4v13zM18.4 24V13.6C18.4 6 22.8 1.4 31 0l1 3.4c-4.2 1.4-6.4 3.8-6.6 7.6h6.4v13z" />
+      </svg>
+      <blockquote className="mt-4 leading-relaxed">
+        <p>{quote}</p>
+      </blockquote>
+      <figcaption className="mt-auto pt-6 text-sm">
+        <cite className="block text-base font-bold not-italic">{name}</cite>
+        {place && <span className="text-ink/65">{place}</span>}
+      </figcaption>
+    </figure>
   )
 }
