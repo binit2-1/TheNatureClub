@@ -22,7 +22,7 @@
   --color-foreground: var(--color-ink);
   --color-muted-foreground: var(--color-stone);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-merriweather), ui-serif, Georgia, serif;
   --font-display: var(--font-cinzel), ui-serif, Georgia, serif;
 
