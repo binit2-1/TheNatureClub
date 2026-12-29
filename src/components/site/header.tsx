@@ -3,7 +3,6 @@
 import { useSyncExternalStore } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LogoMark } from "@/components/brand/logo"
 import { MobileMenu } from "@/components/site/mobile-menu"
 import { useNavLine } from "@/components/site/nav-line"
 import type { SocialLink } from "@/data/site"
@@ -17,11 +16,8 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ]
 
-// The links split around the centred logo: this many go on its left.
-const LEFT_COUNT = 2
-
 const LINK_CLASS = cn(
-  "relative flex items-center px-[clamp(0.35rem,1.6vw,1.25rem)] text-[clamp(1rem,0.8rem+0.45vw,1.2rem)] tracking-[0.04em] whitespace-nowrap uppercase text-navy/75 transition-colors duration-200 hover:text-ink",
+  "relative flex items-center px-[clamp(0.6rem,1.75vw,1.5625rem)] text-[clamp(1rem,0.8rem+0.45vw,1.2rem)] font-semibold tracking-[0.035em] whitespace-nowrap uppercase text-navy/75 transition-colors duration-200 hover:text-ink",
   // The delay keeps the colour steady until the bar has slid out of sight.
   "group-data-hidden/header:delay-300 group-data-over-hero/header:text-white/85 group-data-over-hero/header:hover:text-white"
 )
@@ -73,7 +69,7 @@ function useBarState() {
 
 // The bar has no background at the top of a page. It slides away while scrolling down and comes
 // back on a cream background as soon as you scroll up.
-// The logo sits in the exact centre. From md up the links flank it; below that they fold into a menu.
+// From md up the links sit at the right, 50px apart on wide screens; below that they fold into a menu.
 export function SiteHeader({ socialLinks }: { socialLinks: SocialLink[] }) {
   const pathname = usePathname()
   const onHome = pathname === "/"
@@ -102,47 +98,35 @@ export function SiteHeader({ socialLinks }: { socialLinks: SocialLink[] }) {
         )}
       />
       <div className="flex h-full items-stretch">
-        <Link
-          href="/"
-          aria-label="The Nature Club — home"
-          className="group absolute inset-y-0 left-1/2 flex -translate-x-1/2 items-center px-2"
-        >
-          {/* White on the hero photo; green on cream, where white wouldn't show. */}
-          <LogoMark className="size-10 stroke-[2.6] transition-[rotate,color] duration-200 ease-out-strong group-hover:rotate-[-8deg] group-data-hidden/header:delay-300 group-data-over-hero/header:text-white" />
-        </Link>
-
         <nav
           ref={navRef}
           aria-label="Main"
           {...navHandlers}
-          className="relative hidden flex-1 grid-cols-2 gap-[clamp(4.5rem,8vw,7rem)] md:grid"
+          className="relative mr-[clamp(0.3rem,1.05vw,0.9375rem)] ml-auto hidden md:flex"
         >
-          {[NAV_LINKS.slice(0, LEFT_COUNT), NAV_LINKS.slice(LEFT_COUNT)].map((links, side) => (
-            <ul key={side} className={cn("flex items-stretch", side === 0 && "justify-end")}>
-              {links.map((link) => {
-                const active = isActive(pathname, link.href)
-                return (
-                  <li key={link.label} className="flex">
-                    <Link
-                      href={link.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        LINK_CLASS,
-                        active &&
-                          "text-ink group-data-over-hero/header:text-white"
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          ))}
+          <ul className="flex items-stretch">
+            {NAV_LINKS.map((link) => {
+              const active = isActive(pathname, link.href)
+              return (
+                <li key={link.label} className="flex">
+                  <Link
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      LINK_CLASS,
+                      active && "text-ink group-data-over-hero/header:text-white"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
           <span
             ref={lineRef}
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-3 left-0 h-px w-px origin-left bg-gold opacity-0 duration-300 ease-out-strong data-ready:transition-[transform,opacity] motion-reduce:transition-none"
+            className="pointer-events-none absolute top-[calc(50%+0.95rem)] left-0 h-px w-px origin-left bg-gold opacity-0 duration-300 ease-out-strong data-ready:transition-[transform,opacity] motion-reduce:transition-none"
           />
         </nav>
 

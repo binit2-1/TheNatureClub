@@ -44,7 +44,7 @@ export function Hero({
       {/* Keeps the navbar links legible over any photo. */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 -z-10 h-32 bg-linear-to-b from-black/55 to-transparent"
+        className="absolute inset-x-0 top-0 -z-10 h-[calc(var(--header-h)+4.5rem)] bg-linear-to-b from-black/55 to-transparent"
       />
       {/* Keep both text corners legible over any photo. Full width, so it never shows an edge. */}
       <div

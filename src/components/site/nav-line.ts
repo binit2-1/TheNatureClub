@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, type FocusEvent, type PointerEvent } from "react"
 
-// How long the pointer can be off the links (crossing the logo, say) before the line goes back.
+// How long the pointer can be off the links before the line goes back.
 const RETURN_DELAY = 150
 
 /** Puts the 1px-wide line under a link's text, or hides it when there is no link to mark. */

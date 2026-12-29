@@ -67,6 +67,12 @@
 :root {
   --header-h: 3.5rem;
 }
+/* Room to breathe above and below the links once they sit inline. */
+@media (width >= 48rem) {
+  :root {
+    --header-h: 6.75rem;
+  }
+}
 
 @layer base {
   * {
