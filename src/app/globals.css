@@ -61,6 +61,7 @@
 }
 
 :root {
+  --menu-button-w: clamp(3.75rem, 5.5vw, 5rem);
   --header-h: 3.5rem;
 }
 /* Room to breathe above and below the links once they sit inline. */
@@ -231,44 +232,64 @@
   margin-top: 0;
 }
 
-/*
- * Mobile menu panel: slides in from the right edge, then its contents rise in one after another.
- * Closing mirrors this in mobile-menu.tsx (same 500ms and curve), slid out before close().
- */
+/* The menu slides in from the right edge. It leaves further, taking the tree beside it along: site-menu.tsx. */
 .menu-panel {
   translate: 100% 0;
 }
-.menu-panel[open] {
+.menu-dialog[open] .menu-panel {
   translate: 0 0;
-  transition: translate 500ms var(--ease-drawer);
+  transition: translate 700ms var(--ease-drawer);
   @starting-style {
     translate: 100% 0;
   }
 }
-.menu-panel[open] .menu-item {
+.menu-dialog::backdrop {
+  background: rgb(14 18 14 / 0);
+  backdrop-filter: blur(0);
+  transition: 450ms ease;
+  transition-property: background-color, backdrop-filter;
+}
+.menu-dialog[open]:not([data-closing])::backdrop {
+  background: rgb(14 18 14 / 0.4);
+  backdrop-filter: blur(10px);
+  @starting-style {
+    background: rgb(14 18 14 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+/* Far-off trunks and patches of light, all out of focus. Plain gradients, so there is nothing to blur. */
+.menu-forest {
+  background:
+    linear-gradient(to bottom, #131a13, rgb(19 26 19 / 0) 30%),
+    linear-gradient(to top, #0d120d, rgb(13 18 13 / 0) 34%),
+    linear-gradient(90deg, transparent 31%, rgb(10 13 10 / 0.75) 36%, rgb(10 13 10 / 0.75) 40%, transparent 46%),
+    linear-gradient(90deg, transparent 57%, rgb(10 13 10 / 0.6) 60%, rgb(10 13 10 / 0.6) 62%, transparent 66%),
+    linear-gradient(90deg, transparent 76%, rgb(10 13 10 / 0.7) 82%, rgb(10 13 10 / 0.7) 88%, transparent 95%),
+    radial-gradient(ellipse 24% 46% at 50% 26%, rgb(122 158 62 / 0.36), transparent),
+    radial-gradient(ellipse 18% 40% at 70% 18%, rgb(150 178 80 / 0.26), transparent),
+    radial-gradient(ellipse 28% 54% at 72% 56%, rgb(74 116 58 / 0.4), transparent),
+    radial-gradient(ellipse 32% 60% at 28% 48%, rgb(66 104 52 / 0.45), transparent),
+    #1a241a;
+}
+.menu-dialog[open] .menu-item {
   transition:
     opacity 500ms var(--ease-out-strong),
     translate 500ms var(--ease-out-strong);
-  transition-delay: calc(150ms + var(--i, 0) * 50ms);
+  transition-delay: calc(500ms + var(--i, 0) * 60ms);
   @starting-style {
     opacity: 0;
     translate: 0 0.75rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .menu-panel,
-  .menu-panel[open] {
+  .menu-dialog[open] .menu-panel {
     translate: 0 0;
-    opacity: 0;
-  }
-  .menu-panel[open] {
-    opacity: 1;
     transition: opacity 200ms ease;
     @starting-style {
       opacity: 0;
     }
   }
-  .menu-panel[open] .menu-item {
+  .menu-dialog[open] .menu-item {
     transition: none;
   }
 }

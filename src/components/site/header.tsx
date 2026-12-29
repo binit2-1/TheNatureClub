@@ -3,8 +3,8 @@
 import { useSyncExternalStore } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { MobileMenu } from "@/components/site/mobile-menu"
 import { useNavLine } from "@/components/site/nav-line"
+import { SiteMenu } from "@/components/site/site-menu"
 import type { SocialLink } from "@/data/site"
 import { cn } from "@/lib/utils"
 
@@ -69,7 +69,8 @@ function useBarState() {
 
 // The bar has no background at the top of a page. It slides away while scrolling down and comes
 // back on a cream background as soon as you scroll up.
-// From md up the links sit at the right, 50px apart on wide screens; below that they fold into a menu.
+// From md up the links sit at the right, 50px apart on wide screens, with the menu button after them;
+// on smaller screens there is only the menu button.
 export function SiteHeader({ socialLinks }: { socialLinks: SocialLink[] }) {
   const pathname = usePathname()
   const onHome = pathname === "/"
@@ -102,7 +103,7 @@ export function SiteHeader({ socialLinks }: { socialLinks: SocialLink[] }) {
           ref={navRef}
           aria-label="Main"
           {...navHandlers}
-          className="relative mr-[clamp(0.3rem,1.05vw,0.9375rem)] ml-auto hidden md:flex"
+          className="relative ml-auto hidden md:flex"
         >
           <ul className="flex items-stretch">
             {NAV_LINKS.map((link) => {
@@ -130,7 +131,7 @@ export function SiteHeader({ socialLinks }: { socialLinks: SocialLink[] }) {
           />
         </nav>
 
-        <MobileMenu
+        <SiteMenu
           links={NAV_LINKS}
           isActive={(href) => isActive(pathname, href)}
           socialLinks={socialLinks}
