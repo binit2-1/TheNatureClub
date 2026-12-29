@@ -1,12 +1,11 @@
 "use client"
 
-import { useState } from "react"
+import { useLayoutEffect, useRef } from "react"
 import Image from "next/image"
-import { cn } from "@/lib/utils"
 
 /**
- * The tiny preview as a blurred SVG picture. The browser draws it once and reuses it, where a CSS
- * blur would be recalculated on every frame of the zoom. It overhangs to keep soft edges out of view.
+ * The tiny preview as a blurred SVG picture, which the browser draws once and reuses.
+ * It overhangs to keep soft edges out of view.
  */
 function blurredPreview(lqip: string) {
   const svg =
@@ -17,40 +16,53 @@ function blurredPreview(lqip: string) {
 }
 
 /**
- * The full-screen hero photo. A blurred preview covers it and fades away once the photo is loaded
- * and decoded, instead of being swapped out in a single frame. Both layers share one slow zoom.
+ * The full-screen hero photo, on top of a blurred preview. A photo that is already there (cached or
+ * a fast connection) simply shows; only one that is still loading fades in over the preview.
  */
 export function HeroPhoto({ src, alt, lqip }: { src: string; alt: string; lqip?: string }) {
-  const [loaded, setLoaded] = useState(false)
+  const photo = useRef<HTMLImageElement>(null)
+
+  useLayoutEffect(() => {
+    const img = photo.current
+    if (!img || img.complete) return
+
+    const fade = img.animate({ opacity: [0, 1] }, { duration: 600, easing: "ease-out" })
+    fade.pause()
+    const show = () => {
+      // Decode first, so the fade doesn't start with a stutter.
+      img
+        .decode()
+        .catch(() => {})
+        .then(() => fade.play())
+    }
+    img.addEventListener("load", show, { once: true })
+    return () => {
+      img.removeEventListener("load", show)
+      fade.cancel()
+    }
+  }, [src])
 
   return (
-    <div className="absolute inset-0 -z-10 motion-safe:animate-settle">
+    <div className="absolute inset-0 -z-10">
+      {lqip && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-size-[100%_100%]"
+          style={{ backgroundImage: blurredPreview(lqip) }}
+        />
+      )}
       <Image
+        ref={photo}
         src={src}
         alt={alt}
         fill
         preload
+        // Paint a cached photo together with the page, not a moment after it.
+        decoding="sync"
         // Tall screens crop a landscape photo to its height, so it is drawn wider than the viewport.
         sizes="max(100vw, 150vh)"
-        // next/image decodes the photo before calling this, so the fade never waits on it.
-        onLoad={() => setLoaded(true)}
         className="object-cover object-center"
       />
-      {lqip && (
-        <>
-          <div
-            aria-hidden="true"
-            className={cn(
-              "hero-preview absolute inset-0 bg-size-[100%_100%] transition-[opacity,visibility] duration-1000 ease-in-out",
-              loaded && "invisible opacity-0"
-            )}
-            style={{ backgroundImage: blurredPreview(lqip) }}
-          />
-          <noscript>
-            <style>{".hero-preview{display:none}"}</style>
-          </noscript>
-        </>
-      )}
     </div>
   )
 }

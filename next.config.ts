@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
     // Resize on the source CDNs (Sanity, Unsplash) rather than the Next.js optimizer.
     loader: "custom",
     loaderFile: "./src/lib/image-loader.ts",
+    // The defaults jump from 2048 to 3840; 2880 suits most high-resolution laptops.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2880, 3840],
     remotePatterns: [
       {
         protocol: "https",

@@ -42,10 +42,10 @@ export function Hero({
       />
       <div className="@container absolute top-(--header-h) right-0 bottom-0 left-0 mx-auto max-w-360">
         <div className="absolute top-[14%] left-[clamp(0.5rem,14cqw-4rem,12%)] flex items-center gap-[1.2cqw]">
-          <LogoMark draw className="[--draw-duration:2400ms] size-[calc(9cqw+2rem)] max-h-56 max-w-56 shrink-0" />
+          <LogoMark draw className="will-change-transform [--draw-duration:2400ms] size-[calc(9cqw+2rem)] max-h-56 max-w-56 shrink-0" />
           <h1
             id="hero-heading"
-            className="animate-enter text-[clamp(1rem,3cqw,4rem)] text-mist drop-shadow-sm [animation-delay:250ms]"
+            className="animate-enter text-[clamp(1rem,3cqw,4rem)] text-mist drop-shadow-sm [animation-delay:100ms]"
           >
             <Wordmark />
           </h1>
@@ -53,10 +53,10 @@ export function Hero({
 
         {/* Sized so the headline stays on one line; a much longer one from Site Settings can still wrap. */}
         <div className="absolute top-[60%] right-[3%] w-max max-w-[94%]">
-          <p className="animate-enter font-display text-[clamp(0.65rem,2.25cqw+0.25rem,3.25rem)] leading-[1.2] [animation-delay:450ms]">
+          <p className="animate-enter font-display text-[clamp(0.65rem,2.25cqw+0.25rem,3.25rem)] leading-[1.2] [animation-delay:200ms]">
             {headline}
           </p>
-          <div className="mt-[1.6cqw] animate-enter [animation-delay:600ms]">
+          <div className="mt-[1.6cqw] animate-enter [animation-delay:300ms]">
             <ContactButton
               topic="Booking a tour"
               className={cn(
