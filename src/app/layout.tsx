@@ -58,6 +58,7 @@ export async function generateMetadata(): Promise<Metadata> {
       icon: [
         { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
         { url: "/icon.png", sizes: "192x192", type: "image/png" },
+        { url: "/logo.svg", sizes: "any", type: "image/svg+xml" },
       ],
       apple: "/icon.png",
     },
