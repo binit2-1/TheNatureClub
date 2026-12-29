@@ -6,6 +6,7 @@ import { ContactButton } from "@/components/contact/contact-dialog"
 import { MenuTree } from "@/components/site/menu-tree"
 import { iconFor } from "@/components/site/social-icons"
 import { TwigFrame, twigButton } from "@/components/ui/twig-frame"
+import { TwigLink } from "@/components/ui/twig-link"
 import type { SocialLink } from "@/data/site"
 import { loadBark } from "@/lib/bark"
 import { cn } from "@/lib/utils"
@@ -160,12 +161,12 @@ export function SiteMenu({
                 Book a tour, plan a custom trip or just say hello
               </p>
               <p className="menu-item mt-[clamp(1.75rem,5vh,3.25rem)]" style={item(2)}>
-                <a
+                <TwigLink
                   href={`mailto:${email}`}
-                  className="relative inline-block font-serif text-[clamp(1.35rem,0.7rem+1.6vw,2.25rem)] break-all transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 after:ease-out-strong hover:text-white hover:after:scale-x-100"
+                  className="font-serif text-[clamp(1.35rem,0.7rem+1.6vw,2.25rem)] break-all [--twig:var(--color-gold)]"
                 >
                   {email}
-                </a>
+                </TwigLink>
               </p>
               <div className="menu-item mt-8" style={item(3)}>
                 <ContactButton

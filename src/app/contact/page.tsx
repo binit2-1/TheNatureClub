@@ -5,6 +5,7 @@ import { PageBreadcrumb } from "@/components/page-breadcrumb"
 import { PageHeading } from "@/components/page-heading"
 import { iconFor } from "@/components/site/social-icons"
 import { TwigFrame, twigButton, twigSolid } from "@/components/ui/twig-frame"
+import { TwigLink } from "@/components/ui/twig-link"
 import { countryName, getContact, getSiteSettings } from "@/data/site"
 import { ORGANIZATION_ID, absoluteUrl, pageAlternates, pageOpenGraph } from "@/lib/seo"
 import { cn } from "@/lib/utils"
@@ -61,13 +62,12 @@ export default async function ContactPage() {
       />
 
       <div className="text-center">
-        {/* A gold rule draws out from the left on hover instead of a hard underline. */}
-        <a
+        <TwigLink
           href={`mailto:${email}`}
-          className="relative inline-block font-serif text-[clamp(1.1rem,0.6rem+2.4vw,2.5rem)] break-all transition-colors duration-200 after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 after:ease-out-strong hover:after:scale-x-100"
+          className="font-serif text-[clamp(1.1rem,0.6rem+2.4vw,2.5rem)] break-all"
         >
           {email}
-        </a>
+        </TwigLink>
         <div className="mt-8">
           <ContactButton
             className={cn(

@@ -64,7 +64,7 @@ const SHAPES = {
   },
 } satisfies Record<string, Shape>
 
-type Twig = {
+export type Twig = {
   shape: keyof typeof SHAPES
   x: string
   y: string
@@ -120,6 +120,29 @@ const ROUND_ARRANGEMENTS: Twig[][] = [
   [onCircle("drooping", -62, 0.75, 0), onCircle("short", 152, 0.8, 110, true), onCircle("bud", 236, 0.95, 60)],
 ]
 
+/** One leafy twig, 16 units to 1em, growing from the point at `x`, `y` of whatever holds it. */
+export function Sprig({ shape, x, y, turn, flip, size, delay }: Twig) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className={styles.twig}
+      style={{ left: x, top: y, "--delay": `${delay}ms` } as CSSProperties}
+    >
+      <g transform={`rotate(${turn}) scale(${flip ? -size : size} ${size})`}>
+        <path className={styles.stem} d={SHAPES[shape].stem} pathLength={1} />
+        {SHAPES[shape].leaves.map(([lx, ly, angle, leafSize], n) => (
+          <g key={n} transform={`translate(${lx} ${ly}) rotate(${angle}) scale(${leafSize})`}>
+            <g className={styles.leaf} style={{ "--n": n } as CSSProperties}>
+              <path className={styles.blade} d={LEAF} />
+              <path className={styles.vein} d={VEIN} />
+            </g>
+          </g>
+        ))}
+      </g>
+    </svg>
+  )
+}
+
 /**
  * A fine, slightly uneven border. On hover or focus a few small leafy twigs grow out of it.
  * The border stretches to any button size; the twigs follow the text size and keep their shape.
@@ -140,24 +163,7 @@ export function TwigFrame({
   return (
     <span aria-hidden="true" className={cn(styles.frame, className)}>
       {arrangements[arrangement % arrangements.length].map((twig) => (
-        <svg
-          key={twig.x + twig.y}
-          viewBox="0 0 16 16"
-          className={styles.twig}
-          style={{ left: twig.x, top: twig.y, "--delay": `${twig.delay}ms` } as CSSProperties}
-        >
-          <g transform={`rotate(${twig.turn}) scale(${twig.flip ? -twig.size : twig.size} ${twig.size})`}>
-            <path className={styles.stem} d={SHAPES[twig.shape].stem} pathLength={1} />
-            {SHAPES[twig.shape].leaves.map(([x, y, angle, size], n) => (
-              <g key={n} transform={`translate(${x} ${y}) rotate(${angle}) scale(${size})`}>
-                <g className={styles.leaf} style={{ "--n": n } as CSSProperties}>
-                  <path className={styles.blade} d={LEAF} />
-                  <path className={styles.vein} d={VEIN} />
-                </g>
-              </g>
-            ))}
-          </g>
-        </svg>
+        <Sprig key={twig.x + twig.y} {...twig} />
       ))}
       <svg viewBox={round ? "0 0 48 48" : "0 0 200 48"} preserveAspectRatio="none" className={styles.outline}>
         <path d={round ? ROUND_OUTLINE : OUTLINE} />

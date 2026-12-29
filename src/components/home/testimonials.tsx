@@ -8,7 +8,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="overflow-hidden bg-slate py-[clamp(2.5rem,7vw,6rem)] text-mist"
+      className="overflow-hidden bg-ink py-[clamp(2.5rem,7vw,6rem)] text-mist"
     >
       <Reveal
         as="h2"
