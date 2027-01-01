@@ -1,4 +1,4 @@
-import { Fragment, type AnchorHTMLAttributes } from "react"
+import { Fragment, type AnchorHTMLAttributes, type ButtonHTMLAttributes } from "react"
 import { Sprig, twigButton, type Twig } from "@/components/ui/twig-frame"
 import { cn } from "@/lib/utils"
 import styles from "./twig-link.module.css"
@@ -41,15 +41,11 @@ function pickLetters(text: string) {
   return picked
 }
 
-/**
- * A link whose underline is a small branch: on hover or focus it grows along under the words, the
- * letters light up as it passes, and a few leafy twigs sprout from the tall ones.
- * It is all one brown, set with --twig.
- */
-export function TwigLink({ children: text, className, ...props }: { children: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
+/** The words and the branch under them, for the link and button below. */
+function TwigWords({ text }: { text: string }) {
   const picked = pickLetters(text)
   return (
-    <a {...props} className={cn(twigButton, styles.link, className)}>
+    <>
       <span className={styles.words}>
         {[...text].map((letter, i) => {
           const n = picked.get(i)
@@ -74,6 +70,32 @@ export function TwigLink({ children: text, className, ...props }: { children: st
         <Sprig shape="crooked" x="58%" y="60%" turn={188} flip size={0.4} delay={SWEEP_MS * 0.58} />
         <Sprig shape="short" x="97.5%" y="50%" turn={44} size={0.5} delay={SWEEP_MS * 0.92} />
       </span>
+    </>
+  )
+}
+
+/**
+ * A link whose underline is a small branch: on hover or focus it grows along under the words, the
+ * letters light up as it passes, and a few twigs with green leaves sprout from the tall ones.
+ * Colours: --twig and --leaf, see the CSS module.
+ */
+export function TwigLink({ children, className, ...props }: { children: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return (
+    <a {...props} className={cn(twigButton, styles.link, className)}>
+      <TwigWords text={children} />
     </a>
+  )
+}
+
+/** The same for an action on the page. */
+export function TwigTextButton({
+  children,
+  className,
+  ...props
+}: { children: string } & ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button type="button" {...props} className={cn(twigButton, styles.link, className)}>
+      <TwigWords text={children} />
+    </button>
   )
 }

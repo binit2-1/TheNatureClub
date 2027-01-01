@@ -5,7 +5,7 @@ import Link from "next/link"
 import { ContactButton } from "@/components/contact/contact-dialog"
 import { MenuTree } from "@/components/site/menu-tree"
 import { iconFor } from "@/components/site/social-icons"
-import { TwigFrame, twigButton } from "@/components/ui/twig-frame"
+import { TwigFrame, twigButton, twigLight } from "@/components/ui/twig-frame"
 import { TwigLink } from "@/components/ui/twig-link"
 import type { SocialLink } from "@/data/site"
 import { loadBark } from "@/lib/bark"
@@ -163,7 +163,7 @@ export function SiteMenu({
               <p className="menu-item mt-[clamp(1.75rem,5vh,3.25rem)]" style={item(2)}>
                 <TwigLink
                   href={`mailto:${email}`}
-                  className="font-serif text-[clamp(1.35rem,0.7rem+1.6vw,2.25rem)] break-all [--twig:var(--color-gold)]"
+                  className="font-serif text-[clamp(1.35rem,0.7rem+1.6vw,2.25rem)] break-all [--leaf:#5fc04a] [--twig:var(--color-gold)]"
                 >
                   {email}
                 </TwigLink>
@@ -172,7 +172,8 @@ export function SiteMenu({
                 <ContactButton
                   className={cn(
                     twigButton,
-                    "inline-flex items-center px-8 py-3 text-ink transition-[scale] duration-150 ease-out [--leaf:#5fc04a] [--twig-fill:var(--color-cream)] active:scale-[0.97]"
+                    twigLight,
+                    "inline-flex items-center px-8 py-3 transition-[scale] duration-150 ease-out active:scale-[0.97]"
                   )}
                 >
                   <TwigFrame arrangement={2} />
@@ -205,7 +206,8 @@ export function SiteMenu({
                               aria-label={`The Nature Club on ${social.platform}`}
                               className={cn(
                                 twigButton,
-                                "flex size-10 items-center justify-center text-ink transition-[scale] duration-150 ease-out [--leaf:#5fc04a] [--twig-fill:var(--color-cream)] active:scale-[0.97]"
+                                twigLight,
+                                "flex size-10 items-center justify-center transition-[scale] duration-150 ease-out active:scale-[0.97]"
                               )}
                             >
                               <TwigFrame round arrangement={i} />

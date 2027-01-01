@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react"
 import { LogoMark, Wordmark } from "@/components/brand/logo"
 import { ContactButton } from "@/components/contact/contact-dialog"
 import { HeroPhoto } from "@/components/home/hero-photo"
-import { TwigFrame, twigButton } from "@/components/ui/twig-frame"
+import { TwigFrame, twigButton, twigLight } from "@/components/ui/twig-frame"
 import { cn } from "@/lib/utils"
 
 /*
@@ -66,7 +66,8 @@ export function Hero({
               topic="Booking a tour"
               className={cn(
                 twigButton,
-                "group inline-flex items-center gap-[0.5em] px-8 py-3 text-ink transition-[scale] duration-150 ease-out [--leaf:#5fc04a] [--twig-fill:var(--color-cream)] active:scale-[0.97]"
+                twigLight,
+                "group inline-flex items-center gap-[0.5em] px-8 py-3 transition-[scale] duration-150 ease-out active:scale-[0.97]"
               )}
             >
               <TwigFrame arrangement={0} />

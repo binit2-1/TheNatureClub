@@ -6,6 +6,8 @@ import styles from "./twig-frame.module.css"
 export const twigButton = styles.button
 /** Colours for a solid dark button; the default is a brown outline. */
 export const twigSolid = "text-cream [--twig-fill:var(--color-ink)]"
+/** A solid cream button, for dark photos and panels. */
+export const twigLight = "text-ink [--leaf:#5fc04a] [--twig-fill:var(--color-cream)]"
 
 // A soft rectangle, a pixel or so off true.
 const OUTLINE =

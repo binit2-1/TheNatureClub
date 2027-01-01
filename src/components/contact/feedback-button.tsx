@@ -5,12 +5,13 @@ import { LoaderCircle } from "lucide-react"
 import { FormDialog } from "@/components/contact/form-dialog"
 import { Field, inputClass } from "@/components/contact/form-field"
 import { TwigFrame, twigButton, twigSolid } from "@/components/ui/twig-frame"
+import { TwigTextButton } from "@/components/ui/twig-link"
 import { cn } from "@/lib/utils"
 import { formValues, invalidFields, sendToInbox } from "@/lib/web3forms"
 
 type Status = "idle" | "sending" | "sent" | "error"
 
-/** A button that opens the feedback form in an overlay. */
+/** The word "Feedback", with a branch that grows under it; opens the feedback form in an overlay. */
 export function FeedbackButton() {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [status, setStatus] = useState<Status>("idle")
@@ -46,15 +47,13 @@ export function FeedbackButton() {
 
   return (
     <>
-      <button type="button" aria-haspopup="dialog" onClick={open}
-        className={cn(
-          twigButton,
-          "px-8 py-3 text-ink transition-[scale] duration-150 ease-out [--leaf:#5fc04a] [--twig-fill:var(--color-cream)] active:scale-[0.97]"
-        )}
+      <TwigTextButton
+        aria-haspopup="dialog"
+        onClick={open}
+        className="font-serif text-[clamp(1.6rem,1.2rem+1.6vw,2.5rem)] text-white drop-shadow-[0_1px_3px_rgb(40_22_8/0.45)] hover:drop-shadow-none focus-visible:drop-shadow-none [--leaf:#2f7d2a] [--twig:#3b2010]"
       >
-        <TwigFrame arrangement={1} />
         Feedback
-      </button>
+      </TwigTextButton>
 
       <FormDialog
         ref={dialogRef}

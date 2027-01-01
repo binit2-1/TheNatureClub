@@ -1,11 +1,10 @@
-/* One colour for the branch, twigs, leaves and lit letters: --twig (default: bark brown). */
+/* --twig colours the branch, twigs and lit letters (default: bark brown); --leaf the leaves (default: green). */
 .link {
-  --leaf: var(--twig, var(--color-bark));
   display: inline-block;
 }
 /* The lit colour slides in from the left behind the letters, which are cut out of it. */
 .words {
-  background-image: linear-gradient(90deg, var(--leaf) 48%, currentColor 52%);
+  background-image: linear-gradient(90deg, var(--twig, var(--color-bark)) 48%, currentColor 52%);
   background-size: 210% 100%;
   background-position: 100% 0;
   background-clip: text;
@@ -49,6 +48,12 @@
   .link:hover .wood {
     clip-path: inset(0);
     transition: clip-path 700ms cubic-bezier(0.4, 0.2, 0.3, 1);
+  }
+}
+/* Nothing to hover with: the branch is always there, so the words still look like a link. */
+@media (hover: none) {
+  .wood {
+    clip-path: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
