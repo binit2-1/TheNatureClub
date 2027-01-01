@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react"
 import Image from "next/image"
+import { cn } from "@/lib/utils"
 
 /**
  * The tiny preview as a blurred SVG picture, which the browser draws once and reuses.
@@ -19,7 +20,18 @@ function blurredPreview(lqip: string) {
  * The full-screen hero photo, on top of a blurred preview. A photo that is already there (cached or
  * a fast connection) simply shows; only one that is still loading fades in over the preview.
  */
-export function HeroPhoto({ src, alt, lqip }: { src: string; alt: string; lqip?: string }) {
+export function HeroPhoto({
+  src,
+  alt,
+  lqip,
+  className,
+}: {
+  src: string
+  alt: string
+  lqip?: string
+  /** For the photo itself, e.g. its object-position. */
+  className?: string
+}) {
   const photo = useRef<HTMLImageElement>(null)
 
   useLayoutEffect(() => {
@@ -61,7 +73,7 @@ export function HeroPhoto({ src, alt, lqip }: { src: string; alt: string; lqip?:
         decoding="sync"
         // Tall screens crop a landscape photo to its height, so it is drawn wider than the viewport.
         sizes="max(100vw, 150vh)"
-        className="object-cover object-center"
+        className={cn("object-cover object-center", className)}
       />
     </div>
   )

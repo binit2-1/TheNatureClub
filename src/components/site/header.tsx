@@ -16,6 +16,9 @@ const NAV_LINKS = [
 // On larger screens the contact details are in the menu instead of the bar; phones have every link there.
 const MENU_LINKS = [...NAV_LINKS, { label: "Contact", href: "/contact" }]
 
+// Pages that open with a full-screen dark photo behind the bar.
+const PHOTO_PAGES = ["/", "/contact"]
+
 const LINK_CLASS = cn(
   "relative flex items-center px-[clamp(0.6rem,1.75vw,1.5625rem)] text-[clamp(1rem,0.8rem+0.45vw,1.2rem)] font-semibold tracking-[0.035em] whitespace-nowrap uppercase text-navy/75 transition-colors duration-200 hover:text-ink",
   // The delay keeps the colour steady until the bar has slid out of sight.
@@ -73,14 +76,14 @@ function useBarState() {
 // on smaller screens there is only the menu button.
 export function SiteHeader({ contact }: { contact: MenuContact }) {
   const pathname = usePathname()
-  const onHome = pathname === "/"
+  const overPhoto = PHOTO_PAGES.includes(pathname)
   const state = useBarState()
   const { navRef, lineRef, navHandlers } = useNavLine(pathname)
 
   return (
     <header
-      // Light links while the bar sits on the home page's dark photo.
-      data-over-hero={(onHome && state === "top") || undefined}
+      // Light links while the bar sits on the photo.
+      data-over-hero={(overPhoto && state === "top") || undefined}
       data-hidden={state === "hidden" || undefined}
       className={cn(
         "group/header fixed inset-x-0 top-0 z-40 h-(--header-h) transition-[translate] duration-300 ease-in-out motion-reduce:transition-none",

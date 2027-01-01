@@ -2,9 +2,17 @@
 
 import type { ImageLoaderProps } from "next/image"
 
-// Every photo is hosted on an image CDN that resizes on the fly, so resize there instead of
+// Photos kept in the repo, pre-sized as <name>-<width>.webp: public/photos.
+const LOCAL_WIDTHS = [828, 1200, 1920, 2880, 3840]
+
+// Every other photo is hosted on an image CDN that resizes on the fly, so resize there instead of
 // round-tripping multi-megapixel originals through the Next.js optimizer.
 export default function imageLoader({ src, width, quality }: ImageLoaderProps) {
+  if (src.startsWith("/photos/")) {
+    const size = LOCAL_WIDTHS.find((w) => w >= width) ?? LOCAL_WIDTHS[LOCAL_WIDTHS.length - 1]
+    return `${src}-${size}.webp`
+  }
+
   const q = String(quality || 75)
   let url: URL
   try {
