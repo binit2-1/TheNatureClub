@@ -2,18 +2,13 @@
 
 import { useCallback, useRef, useState, type CSSProperties } from "react"
 import Link from "next/link"
-import { ContactButton } from "@/components/contact/contact-dialog"
 import { MenuTree } from "@/components/site/menu-tree"
 import { iconFor } from "@/components/site/social-icons"
-import { TwigFrame, twigButton, twigLight } from "@/components/ui/twig-frame"
-import { TwigLink } from "@/components/ui/twig-link"
 import type { SocialLink } from "@/data/site"
 import { loadBark } from "@/lib/bark"
 import { cn } from "@/lib/utils"
 
 type NavLink = { label: string; href: string }
-/** `place` is the address, one line each. */
-export type MenuContact = { email: string; place: string[]; socialLinks: SocialLink[] }
 
 // Stagger index for the panel's contents (see .menu-item in globals.css).
 const item = (i: number) => ({ "--i": i }) as CSSProperties
@@ -30,11 +25,11 @@ const CLOSE_MS = 450
 export function SiteMenu({
   links,
   isActive,
-  contact: { email, place, socialLinks },
+  socialLinks,
 }: {
   links: NavLink[]
   isActive: (href: string) => boolean
-  contact: MenuContact
+  socialLinks: SocialLink[]
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
@@ -136,92 +131,19 @@ export function SiteMenu({
             </svg>
           </button>
 
-          {/* Larger screens have the other links in the bar, so the menu holds the contact details. The left
-              padding clears the tree's twigs. Scrolls if the window is very short. */}
-          <section
-            aria-labelledby="menu-contact-heading"
-            className="absolute inset-0 hidden overflow-y-auto py-(--header-h) pr-gutter pl-[27%] md:flex"
-          >
-            <div className="my-auto w-full">
-              <h2
-                id="menu-contact-heading"
-                className="menu-item font-display text-[clamp(1.75rem,1rem+2vw,3rem)] tracking-[0.08em] uppercase"
-                style={item(0)}
-              >
-                <Link
-                  href="/contact"
-                  onClick={close}
-                  aria-current={isActive("/contact") ? "page" : undefined}
-                  className="transition-colors duration-200 hover:text-gold"
-                >
-                  Contact
-                </Link>
-              </h2>
-              <p className="menu-item mt-2 text-mist/70 lg:text-lg" style={item(1)}>
-                Book a tour, plan a custom trip or just say hello
-              </p>
-              <p className="menu-item mt-[clamp(1.75rem,5vh,3.25rem)]" style={item(2)}>
-                <TwigLink
-                  href={`mailto:${email}`}
-                  className="font-serif text-[clamp(1.35rem,0.7rem+1.6vw,2.25rem)] break-all [--leaf:#5fc04a] [--twig:var(--color-gold)]"
-                >
-                  {email}
-                </TwigLink>
-              </p>
-              <div className="menu-item mt-8" style={item(3)}>
-                <ContactButton
-                  className={cn(
-                    twigButton,
-                    twigLight,
-                    "inline-flex items-center px-8 py-3 transition-[scale] duration-150 ease-out active:scale-[0.97]"
-                  )}
-                >
-                  <TwigFrame arrangement={2} />
-                  Send a message
-                </ContactButton>
-              </div>
-              <div className="menu-item mt-[clamp(2rem,6vh,4rem)] flex flex-wrap gap-x-16 gap-y-8" style={item(4)}>
-                <div>
-                  <h3 className="font-serif text-lg">Location</h3>
-                  <address className="mt-2 leading-7 text-mist/70 not-italic">
-                    {place.map((line) => (
-                      <span key={line} className="block">
-                        {line}
-                      </span>
-                    ))}
-                  </address>
-                </div>
-                {socialLinks.length > 0 && (
-                  <div>
-                    <h3 className="font-serif text-lg">Get Social</h3>
-                    <ul className="mt-3 flex gap-3">
-                      {socialLinks.map((social, i) => {
-                        const Icon = iconFor(social.platform)
-                        return (
-                          <li key={social.url}>
-                            <a
-                              href={social.url}
-                              target="_blank"
-                              rel="noopener noreferrer me"
-                              aria-label={`The Nature Club on ${social.platform}`}
-                              className={cn(
-                                twigButton,
-                                twigLight,
-                                "flex size-10 items-center justify-center transition-[scale] duration-150 ease-out active:scale-[0.97]"
-                              )}
-                            >
-                              <TwigFrame round arrangement={i} />
-                              <Icon className="size-4" aria-hidden="true" />
-                            </a>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
+          {/* Larger screens have the other links in the bar, so only Contact is left for the menu.
+              The left padding clears the tree's twigs. */}
+          <nav aria-label="Menu" className="absolute inset-0 hidden items-center pr-gutter pl-[27%] md:flex">
+            <Link
+              href="/contact"
+              onClick={close}
+              aria-current={isActive("/contact") ? "page" : undefined}
+              className="menu-item font-display text-[clamp(2.25rem,1.25rem+2.8vw,4.5rem)] tracking-[0.08em] uppercase hover:text-gold"
+              style={item(0)}
+            >
+              Contact
+            </Link>
+          </nav>
 
           {/* Phones have no links in the bar, so they keep them here. */}
           <nav aria-label="Main" className="absolute right-0 bottom-0 px-6 pb-8 text-right md:hidden">

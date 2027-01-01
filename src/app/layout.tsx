@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/site/footer";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { JsonLd } from "@/components/json-ld";
 import { ContactProvider } from "@/components/contact/contact-dialog";
-import { DEFAULT_DESCRIPTION, SITE_NAME, countryName, getContact, getSiteSettings } from "@/data/site";
+import { DEFAULT_DESCRIPTION, SITE_NAME, getContact, getSiteSettings } from "@/data/site";
 import { SITE_URL, organizationJsonLd, pageAlternates, pageOpenGraph, websiteJsonLd } from "@/lib/seo";
 
 const cinzel = Cinzel({
@@ -84,13 +84,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd data={[organizationJsonLd(settings, contact), websiteJsonLd(settings)]} />
         <SmoothScroll />
         <ContactProvider>
-          <SiteHeader
-            contact={{
-              email: contact.email,
-              place: [`${contact.address.locality}, ${contact.address.region}`, countryName(contact.address.country)],
-              socialLinks: contact.socialLinks,
-            }}
-          />
+          <SiteHeader socialLinks={contact.socialLinks} />
           <div className="flex-1 pt-(--header-h)">{children}</div>
           <SiteFooter />
         </ContactProvider>

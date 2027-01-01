@@ -4,7 +4,8 @@ import { useSyncExternalStore } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useNavLine } from "@/components/site/nav-line"
-import { SiteMenu, type MenuContact } from "@/components/site/site-menu"
+import { SiteMenu } from "@/components/site/site-menu"
+import type { SocialLink } from "@/data/site"
 import { cn } from "@/lib/utils"
 
 const NAV_LINKS = [
@@ -13,7 +14,7 @@ const NAV_LINKS = [
   { label: "Blogs", href: "/blogs" },
   { label: "Gallery", href: "/gallery" },
 ]
-// On larger screens the contact details are in the menu instead of the bar; phones have every link there.
+// On larger screens Contact is in the menu instead of the bar; phones have every link there.
 const MENU_LINKS = [...NAV_LINKS, { label: "Contact", href: "/contact" }]
 
 // Pages that open with a full-screen dark photo behind the bar.
@@ -74,7 +75,7 @@ function useBarState() {
 // back on a cream background as soon as you scroll up.
 // From md up the links sit at the right, 50px apart on wide screens, with the menu button after them;
 // on smaller screens there is only the menu button.
-export function SiteHeader({ contact }: { contact: MenuContact }) {
+export function SiteHeader({ socialLinks }: { socialLinks: SocialLink[] }) {
   const pathname = usePathname()
   const overPhoto = PHOTO_PAGES.includes(pathname)
   const state = useBarState()
@@ -137,7 +138,7 @@ export function SiteHeader({ contact }: { contact: MenuContact }) {
         <SiteMenu
           links={MENU_LINKS}
           isActive={(href) => isActive(pathname, href)}
-          contact={contact}
+          socialLinks={socialLinks}
         />
       </div>
     </header>
